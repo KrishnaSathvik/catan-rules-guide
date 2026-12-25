@@ -65,14 +65,14 @@ ${key('Every 2 prisoners are worth 1 point.')}
 <h3>Setup</h3>
 ${list('Place the castle, quarry and glassworks as shown on the map, with 3 barbarians on edges. Leave out the 2 and the 12.', 'There is no robber and no Longest Route tile.', 'Your second building is a city. Your wagon starts there, and you have 5 gold.')}
 <h3>Moving your wagon</h3>
-<p>At the end of your turn, move your wagon along the edges. You start with 4 movement points, and you can pay 1 wheat once per turn for 2 more.</p>
-${table(['Edge', 'Cost'], [['With no road', '2 points'], ['With your road', '1 point'], ['With another player’s road', '1 point, and pay them 1 gold'], ['With a barbarian on it', '2 extra points']])}
+<p>At the end of your turn, move your wagon along the edges. You start with 4 moves, and you can pay 1 wheat once per turn for 2 more.</p>
+${table(['Edge', 'Cost'], [['With no road', '2 moves'], ['With your road', '1 move'], ['With another player’s road', '1 move, and pay them 1 gold'], ['With a barbarian on it', '2 extra moves']])}
 <h3>Delivering goods</h3>
 <p>Stop in the center of the quarry, glassworks or castle. Your first visit gives you a goods token to carry. Take it to the place that needs it.</p>
 ${fig(figs.goods(), 'Where each kind of goods is made, and where it is needed.')}
 <p>Each delivery is worth 1 point and some gold. Then take the next token. You can carry one at a time.</p>
 <h3>A better wagon</h3>
-<p>Upgrading your wagon gives you more movement, more gold for each delivery, and a chance to chase barbarians off the road. Your wagon board shows the cost of each step. The first is ${cost('wood, wool, ore')} and the fourth earns 1 point.</p>
+<p>Upgrading your wagon gives you more moves, more gold for each delivery, and a chance to chase barbarians off the road. Your wagon board shows the cost of each step. The first is ${cost('wood, wool, ore')} and the fourth earns 1 point.</p>
 <h3>Changes to the dice</h3>
 ${list('Roll again on a 2 or a 12.', 'On a 7, discard as usual, then move a barbarian to another edge. If there is a road there, steal a card from its owner.')}
 <p>Gold works as it does in <a href="#rivers-of-catan">Rivers of Catan</a>.</p>`, 'traders-and-barbarians-scenario'],

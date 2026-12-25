@@ -56,9 +56,9 @@ ${key('Play one card per turn, and never one you bought this turn. Victory Point
 <h3>Longest Route</h3>
 <p>The first player with 5 connected roads takes it. Branches don’t count, only the longest single line. To take it from someone, your line must be longer, not equal.</p>
 ${fig(figs.route(), 'White settles in the middle of Red’s six roads. Red now has two lines of three.')}
+${older('this tile is called Longest Road. The rule is the same.')}
 <h3>Largest Army</h3>
-<p>The first player to play 3 Knight cards takes it. To take it from someone, you must have played more knights than they have.</p>
-${older('this tile is called Longest Road. The rule is the same.')}`, 'longest-route'],
+<p>The first player to play 3 Knight cards takes it. To take it from someone, you must have played more knights than they have.</p>`, 'longest-route'],
     ['Winning', () => `${table(['What you have', 'Points'], [['Settlement', '1'], ['City', '2'], ['Longest Route', '2'], ['Largest Army', '2'], ['Victory Point card', '1']], 'num')}
 <p>You win as soon as you have 10 points during your own turn. If you reach 10 on someone else’s turn, wait for yours.</p>`],
     ['Dice odds', () => `<p>Settle next to 6s and 8s when you can. This is how many times each number comes up in 36 rolls, on average.</p>

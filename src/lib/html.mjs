@@ -27,6 +27,7 @@ export const key = (t) => `<p class="keyrule">${t}</p>`;
 // Every drawing is shown at the same scale, so tiles are the same size across a page
 const sized = (svg, k = 0.68) => svg.replace(/<svg class="board" viewBox="([^"]+)"/, (m, vb) => `${m} width="${Math.round(vb.split(' ')[2] * k)}"`);
 export const fig = (svg, cap, k) => `<figure>${sized(svg, k)}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
-export const table = (head, rows, cls = '') => `<div class="scroll"><table class="${cls}"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tight = (c) => c.replace(/(\d) (points?|fish|tokens?|gold|moves?)\b/g, '$1&nbsp;$2');
+export const table = (head, rows, cls = '') => `<div class="scroll"><table class="${cls}"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${tight(c)}</td>` : `<th scope="row">${tight(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 export const defs = (rows, cls = '') => `<dl class="defs ${cls}">${rows.map(([t, d, ic]) => `<div>${ic ? icon(ic, { cls: 'big' }) : ''}<dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 export const qa = (rows) => `<div class="qa">${rows.map(([q, a]) => `<details id="${slug(q).slice(0, 60)}"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;

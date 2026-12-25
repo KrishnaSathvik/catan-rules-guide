@@ -7,7 +7,7 @@ export const NAV = [
   ['/traders-and-barbarians', 'Traders &amp; Barbarians'], ['/explorers-and-pirates', 'Explorers &amp; Pirates'],
   ['/5-6-players', '5–6 players'], ['/randomizer', 'Randomizer'],
 ];
-const strip = (h) => h.replace(/<svg.*?<\/svg>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,:;!?)])/g, '$1').trim();
+const strip = (h) => h.replace(/<svg.*?<\/svg>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,:;!?)])/g, '$1').trim();
 export { strip };
 
 const head = ({ title, desc, path, og, schema = [], noindex }) => `<!DOCTYPE html>
