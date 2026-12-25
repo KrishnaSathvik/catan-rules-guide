@@ -59,7 +59,7 @@ export function page(p) {
 ${body}
 <footer class="foot"><div class="wrap">
 <p>An unofficial guide made by a fan. Not affiliated with or endorsed by CATAN GmbH or CATAN Studio. CATAN is their trademark.</p>
-<p><a href="https://www.catan.com/understand-catan/game-rules">Official rulebooks</a><a href="https://github.com/KrishnaSathvik/catan-rules-guide/issues">Report a mistake</a></p>
+<p><a href="https://www.catan.com/understand-catan/game-rules">Official rulebooks</a></p>
 </div></footer>
 ${searchBox}
 SPRITE
