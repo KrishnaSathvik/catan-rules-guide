@@ -1,9 +1,5 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const burger = $('.burger'), menu = $('#menu');
-  const setMenu = (o) => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
-  burger.onclick = () => setMenu(!menu.classList.contains('open'));
-
   // Contents list and current section
   const toc = $('.contents');
   const btn = toc && $('button', toc);
@@ -26,10 +22,9 @@
   }
   document.addEventListener('click', (e) => {
     if (toc && !toc.contains(e.target)) setToc(false);
-    if (!e.target.closest('.top')) setMenu(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (toc && toc.classList.contains('open')) { setToc(false); btn.focus(); } if (menu.classList.contains('open')) { setMenu(false); burger.focus(); } }
+    if (e.key === 'Escape') { if (toc && toc.classList.contains('open')) { setToc(false); btn.focus(); } }
     if (e.key === '/' && !/input|textarea|select/i.test(e.target.tagName)) { e.preventDefault(); openSearch(); }
   });
 

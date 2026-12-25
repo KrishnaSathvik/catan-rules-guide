@@ -2,7 +2,7 @@ import { ui } from '../lib/icons.mjs';
 import { icon } from '../lib/html.mjs';
 import { islandBoard } from '../lib/figures.mjs';
 import { TERRAIN } from '../static/board.js';
-import { SITE } from '../lib/layout.mjs';
+import { SITE, breadcrumb } from '../lib/layout.mjs';
 
 const opt = (id, t, on) => `<label><input type="checkbox" name="${id}"${on ? ' checked' : ''}>${t}</label>`;
 const map = (v, t, on) => `<label><input type="radio" name="map" value="${v}"${on ? ' checked' : ''}>${t}</label>`;
@@ -10,7 +10,7 @@ export default {
   path: '/randomizer', file: 'randomizer', og: 'randomizer',
   title: 'Catan Board Randomizer for 3–4, 5–6 Players &amp; Seafarers',
   desc: 'Free Catan board generator. Get a fair random map for 3–4 players, 5–6 players or Seafarers, with ports and numbers in place, and share it with a link.',
-  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Catan board randomizer', url: SITE + '/randomizer', applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Catan board randomizer', url: SITE + '/randomizer', applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }, breadcrumb('/randomizer')],
   scripts: '<script type="module" src="/assets/randomizer.js"></script>',
   body: () => `<main id="main" class="wrap maker">
 <div class="head"><h1>Catan board randomizer</h1><p>Copy this board onto your table. Every board spreads the good numbers around.</p></div>

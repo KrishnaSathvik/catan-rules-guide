@@ -3,11 +3,11 @@ import { tileDefs } from '../static/board.js';
 import { sprite, resetIcons, slug } from './html.mjs';
 
 export const SITE = 'https://catanrulesguide.com';
-export const NAV = [
-  ['/base', 'Base game'], ['/seafarers', 'Seafarers'], ['/cities-and-knights', 'Cities &amp; Knights'],
-  ['/traders-and-barbarians', 'Traders &amp; Barbarians'], ['/explorers-and-pirates', 'Explorers &amp; Pirates'],
-  ['/5-6-players', '5–6 players'], ['/randomizer', 'Randomizer'], ['/cheat-sheet', 'Cheat sheet'],
-];
+// Names shown in the breadcrumb on every page but home
+export const NAMES = {
+  '/base': 'Base game', '/seafarers': 'Seafarers', '/cities-and-knights': 'Cities &amp; Knights', '/traders-and-barbarians': 'Traders &amp; Barbarians',
+  '/explorers-and-pirates': 'Explorers &amp; Pirates', '/5-6-players': '5–6 players', '/randomizer': 'Board randomizer', '/cheat-sheet': 'Cheat sheet',
+};
 const strip = (h) => h.replace(/<svg.*?<\/svg>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,:;!?)])/g, '$1').trim();
 export { strip };
 
@@ -46,16 +46,15 @@ const searchBox = `<dialog class="search" aria-label="Search the rules"><form me
 export function page(p) {
   resetIcons();
   const body = typeof p.body === 'function' ? p.body() : p.body;
-  const nav = NAV.map(([h, t]) => `<a href="${h}"${h === p.path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const name = NAMES[p.path];
   const html = `${head(p)}
 <body class="${p.cls || ''}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/">${logo()}<span>Catan Rules Guide</span></a>
-<nav class="links" id="menu" aria-label="Games">${nav}</nav>
-<button class="plain find" type="button" data-search aria-label="Search the rules">${ui('search')}</button>
-<button class="plain burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">${ui('menu')}${ui('close')}</button>
+${p.path === '/' ? '' : `<button class="find" type="button" data-search aria-label="Search the rules">${ui('search')}<span>Search the rules</span></button>`}
 </div></header>
+${name ? `<nav class="crumb wrap" aria-label="Breadcrumb"><ol><li><a href="/#games">All games</a></li><li aria-current="page">${name}</li></ol></nav>` : ''}
 ${body}
 <footer class="foot"><div class="wrap">
 <p>An unofficial guide made by a fan. Not affiliated with or endorsed by CATAN GmbH or CATAN Studio. CATAN is their trademark.</p>
@@ -81,14 +80,17 @@ export function gamePage(g) {
 <div class="intro"><div><h1>${g.h1}</h1><p class="lede">${g.lede}</p><dl class="facts">${g.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>${g.hero ? `<div class="hero">${typeof g.hero === 'function' ? g.hero() : g.hero}</div>` : ''}</div>
 <nav class="contents" aria-label="On this page"><button type="button" aria-expanded="false" aria-controls="toc"><span class="now">On this page</span>${ui('down')}</button><ol id="toc">${contents}</ol></nav>
 <div class="rules">${secs.map((s) => `<section id="${s.id}"><h2>${s.title}</h2>${typeof s.html === 'function' ? s.html() : s.html}</section>`).join('\n')}
-${g.next ? `<aside class="next"><h2>${g.next[0]}</h2><p>${g.next.slice(1).map(([h, t]) => `<a href="${h}">${t}${ui('right')}</a>`).join('')}</p></aside>` : ''}</div>
+${g.next ? `<aside class="next"><h2>${g.next[0]}</h2><p>${[...g.next.slice(1), ['/#games', 'All games']].map(([h, t]) => `<a href="${h}">${t}${ui('right')}</a>`).join('')}</p></aside>` : ''}</div>
 </main>`;
   };
   return { ...g, body, secs, schema: articleSchema(g) };
 }
 
 export function articleSchema(g) {
-  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Catan Rules Guide', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: strip(g.h1), item: SITE + g.path }] };
+  const crumbs = breadcrumb(g.path);
   const article = { '@context': 'https://schema.org', '@type': 'Article', headline: strip(g.title), description: strip(g.desc), url: SITE + g.path, image: `${SITE}/og/${g.og}.png`, inLanguage: 'en', dateModified: g.modified, publisher: { '@type': 'Organization', name: 'Catan Rules Guide', url: SITE, logo: `${SITE}/android-chrome-512x512.png` }, about: { '@type': 'Game', name: g.gameName } };
   return [article, crumbs];
 }
+
+// Matches the breadcrumb people see on the page
+export const breadcrumb = (path) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All games', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: strip(NAMES[path]), item: SITE + path }] });
