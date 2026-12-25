@@ -23,8 +23,8 @@ function draw() {
   const islands = map === 'islands';
   $('#map').innerHTML = drawing({
     hexes: [...g.sea, ...g.hexes], ports: g.ports,
-    onHex: [{ type: 'robber', at: g.robber, scale: islands ? 1.15 : 1.5, ...(islands ? { dx: 52, dy: -34 } : {}) }],
-    ...(islands ? { water: 210, pad: 100 } : { water: 'frame' }),
+    onHex: [{ type: 'robber', at: g.robber, scale: islands ? 0.95 : 1.35, ...(islands ? { dx: 52, dy: -34 } : {}) }],
+    ...(islands ? { water: 240 } : { water: 'frame' }),
     title: `Catan board. ${g.hexes.map((h) => TERRAIN[h.t].name + (h.n ? ' ' + h.n : '')).join(', ')}`,
   });
   $('#portrow').hidden = map !== 'base';

@@ -1,4 +1,5 @@
 import { ui, logo } from './icons.mjs';
+import { tileDefs } from '../static/board.js';
 import { sprite, resetIcons, slug } from './html.mjs';
 
 export const SITE = 'https://catanrulesguide.com';
@@ -66,7 +67,9 @@ SPRITE
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>`;
-  return html.replace('SPRITE', () => sprite());
+  // The randomizer draws in the browser, so its page needs every tile picture
+  const tiles = html.includes('id="map"') ? undefined : [...new Set([...html.matchAll(/href="#[as]-(\w+)"/g)].map((m) => m[1]))];
+  return html.replace('SPRITE', () => (tiles && !tiles.length ? '' : tileDefs(tiles)) + sprite());
 }
 
 // A rules page: title, facts, contents list and sections

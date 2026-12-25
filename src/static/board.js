@@ -1,6 +1,9 @@
 // Hex geometry and drawing. Used by the page builder (Node) and by the randomizer (browser).
 // Pointy-top hexes, axial coordinates. Corner 0 is the top, then clockwise. Edge i joins corner i and i+1.
 
+import { ART, FILL, SCENE } from './art.js';
+export { ART };
+
 export const S = 100;
 const R3 = Math.sqrt(3);
 export const DIRS = [[1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1]]; // NE E SE SW W NW, same order as edges
@@ -34,22 +37,8 @@ export const TERRAIN = {
   swamp: { fill: '#a3ab84', edge: '#888f6a', name: 'Swamp', res: null },
 };
 
-// Small drawings, each about 80 wide, centred on 0,0
-export const ART = {
-  forest: `<g fill="#1d4a33"><path d="M-26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/><path d="M26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/></g><path d="M0 28l-20 0 12-18h-8l12-18h-6L0-28l10 20H4l12 18H8l12 18z" fill="#a9d3a0"/><path d="M-3 28h6v7h-6z" fill="#1d4a33"/>`,
-  pasture: `<g fill="#2f4c22"><path d="M-14 12h6v15h-6zM10 12h6v15h-6z"/><circle cx="30" cy="-7" r="10"/></g><path d="M-24 14a13 13 0 0 1-4-25 14 14 0 0 1 20-10 15 15 0 0 1 22 2 13 13 0 0 1 12 14 12 12 0 0 1-8 19z" fill="#fdfcf4"/><circle cx="33" cy="-9" r="2" fill="#fdfcf4"/>`,
-  fields: `<g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g>`,
-  hills: `<g fill="#fbe3d3"><rect x="-15" y="-24" width="32" height="15" rx="2"/><rect x="-33" y="-6" width="31" height="15" rx="2"/><rect x="2" y="-6" width="31" height="15" rx="2"/><rect x="-42" y="12" width="26" height="15" rx="2"/><rect x="-13" y="12" width="28" height="15" rx="2"/><rect x="18" y="12" width="24" height="15" rx="2"/></g>`,
-  mountains: `<path d="M-42 26l26-44 15 22 11-16L42 26z" fill="#48555d"/><path d="M-16-18l-10 17 7-4 5 5 5-6 6 4zM10-12l-7 10 6-2 4 4 5-5z" fill="#fff"/>`,
-  desert: `<path d="M-44 26q20-16 42-6q20-14 46 6z" fill="#cdb67a"/><path d="M-4 22V-20a5 5 0 0 1 10 0v12h7v-9a4 4 0 0 1 8 0v13a4 4 0 0 1-4 4H6v22zM-4 6h-9a4 4 0 0 1-4-4v-10a4 4 0 0 1 8 0v6h5z" fill="#5d7b45"/>`,
-  gold: `<g stroke="#8a5f10" stroke-width="3" fill="#fff2bf"><path d="M-30 24l6-15h22l6 15zM2 24l6-15h22l6 15zM-14 5l6-15h22l6 15z"/></g><path d="M26-28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>`,
-  sea: `<g fill="none" stroke="#a9d6e2" stroke-width="5" stroke-linecap="round"><path d="M-34-8q8.500-9 17 0t17 0 17 0 17 0M-22 12q8-9 15 0t15 0 15 0"/></g>`,
-  fog: `<text y="20" text-anchor="middle" font-size="62" font-weight="700" fill="#8798a0" font-family="Gabarito Variable,sans-serif">?</text>`,
-  lake: `<path d="M-30 0q18-20 42-3l14-11v28L12 3q-24 17-42-3z" fill="#fff"/><circle cx="-16" cy="-3" r="3" fill="#2b6d7f"/>`,
-  castle: `<path d="M-34 26V-22h10v8h8v-8h10v8H6v-8h10v8h8v-8h10v48z" fill="#7d7364"/><path d="M-9 26V10a9 9 0 0 1 18 0v16z" fill="#d8cfc0"/>`,
-  oasis: `<ellipse cy="12" rx="38" ry="17" fill="#4f9db3"/><path d="M-20 10q8-6 16 0t16 0" stroke="#a9d6e2" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 2q2-16-2-28" stroke="#8a5f10" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M18-26q-20-10-28 6 14-8 28-6zM18-26q20-12 30 4-16-6-30-4zM18-26q-2-16-18-18 4 12 18 18zM18-26q4-14 18-16-4 12-18 16z" fill="#3f7d4b"/>`,
-  swamp: `<g stroke="#4c5636" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-16 20q0-20-6-34M-10 20V-20M16 20q0-20 6-34M10 20V-16M-36 24H36"/></g>`,
-};
+Object.entries(FILL).forEach(([k, [a, b]]) => Object.assign(TERRAIN[k], { fill: a, edge: b }));
+export const SAND = '#f3e2b4';
 
 export const PLAYER = {
   red: ['#cf4630', '#8e2716'], blue: ['#2f69c4', '#1a4080'], white: ['#ffffff', '#5a5a52'], orange: ['#ef8d2e', '#9c520c'],
@@ -67,37 +56,50 @@ export function disc(x, y, n, r = 33) {
   let dots = '';
   const k = pips(n), g = 7.4;
   for (let i = 0; i < k; i++) dots += `<circle cx="${f(x + (i - (k - 1) / 2) * g)}" cy="${f(y + r * 0.56)}" r="2.8"/>`;
-  return `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="${c}"><text x="${f(x)}" y="${f(y + r * 0.27)}" text-anchor="middle" font-size="${f(r * 1.18)}" font-weight="700" font-family="Gabarito Variable,sans-serif">${n}</text>${dots}</g>`;
+  return `<g class="num"><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="${c}"><text x="${f(x)}" y="${f(y + r * 0.27)}" text-anchor="middle" font-size="${f(r * 1.18)}" font-weight="700" font-family="Gabarito Variable,sans-serif">${n}</text>${dots}</g></g>`;
 }
 
 export function hexTile(h) {
-  const T = TERRAIN[h.t];
+  const T = TERRAIN[h.t], sea = h.t === 'sea';
   const [x, y] = center(h.q, h.r);
-  const twoNumbers = Array.isArray(h.n);
-  const hasDisc = h.n != null;
-  const ay = twoNumbers ? y - 52 : hasDisc ? y - 40 : y;
-  const label = `${T.name}${hasDisc ? ' ' + (twoNumbers ? h.n.join(' and ') : h.n) : ''}`;
-  let s = `<g${h.dim ? ' opacity=".45"' : ''}><title>${label}</title><path d="${hexPath(h.q, h.r, h.t === 'sea' ? S : S - 2.5)}" fill="${T.fill}" stroke="${T.edge}" stroke-width="3"/>`;
-  if (h.art !== false) s += `<g transform="translate(${f(x)} ${f(ay)})${hasDisc ? ' scale(.92)' : h.t === 'sea' ? '' : ' scale(1.25)'}">${ART[h.t]}</g>`;
-  if (twoNumbers) h.n.forEach((n, i) => (s += disc(x + (i % 2 ? 27 : -27), y + (i > 1 ? 54 : 6), n, 23)));
-  else if (hasDisc) s += disc(x, y + 27, h.n);
+  const two = Array.isArray(h.n), one = h.n != null && !two;
+  const label = `${T.name}${h.n != null ? ' ' + (two ? h.n.join(' and ') : h.n) : ''}`;
+  let s = `<g${h.dim ? ' opacity=".45"' : ''}><title>${label}</title>` + (sea
+    ? `<path d="${hexPath(h.q, h.r)}" fill="${T.fill}" stroke="${T.edge}" stroke-width="3"/>`
+    : `<path d="${hexPath(h.q, h.r)}" fill="${SAND}" stroke="${SAND}" stroke-width="2"/><path d="${hexPath(h.q, h.r, S - 7)}" fill="${T.fill}"/>`);
+  if (SCENE[h.t]) s += `<use href="#s-${h.t}" x="${f(x)}" y="${f(y)}"/>`;
+  if (!sea) s += `<path d="${hexPath(h.q, h.r, S - 8)}" fill="none" stroke="${T.edge}" stroke-width="3"/>`;
+  if (h.art !== false) s += `<g transform="translate(${f(x)} ${f(two ? y - 46 : one ? y - 35 : y - 2)}) scale(${two ? 0.7 : one ? 0.9 : sea ? 1 : 1.2})"><use href="#a-${h.t}"/></g>`;
+  for (const [cx, cy, n, rad] of discs(h)) s += disc(cx, cy, n, rad);
   return s + '</g>';
 }
+// Where a tile's number discs sit: x, y, number, radius
+function discs(h) {
+  if (h.n == null) return [];
+  const [x, y] = center(h.q, h.r);
+  return Array.isArray(h.n) ? h.n.map((n, i) => [x + (i % 2 ? 27 : -27), y + (i > 1 ? 56 : 8), n, 23]) : [[x, y + 36, h.n, 31]];
+}
+// Tile pictures, defined once per page and reused by every board on it
+export const tileDefs = (types = Object.keys(ART)) => `<svg width="0" height="0" class="sprite" aria-hidden="true"><defs><clipPath id="hx"><path d="${hexPath(0, 0, S - 7)}"/></clipPath>${types.map((t) => `<g id="a-${t}">${ART[t]}</g>${SCENE[t] ? `<g id="s-${t}" clip-path="url(#hx)">${SCENE[t]}</g>` : ''}`).join('')}</defs></svg>`;
 
-// Pieces are drawn around 0,0
+// Pieces are drawn around 0,0. Each has a white rim so it stands out on any tile.
+const mix = (h, k) => { const t = k > 0 ? 255 : 0, a = Math.abs(k); return '#' + [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - a) + t * a).toString(16).padStart(2, '0')).join(''); };
+const tones = ([a, b]) => a === '#ffffff' ? ['#ffffff', '#4a4a45', '#ffffff', '#d5d8d6'] : [a, b, mix(a, 0.34), mix(a, -0.2)];
+const J = 'stroke-linejoin="round" stroke-linecap="round"';
+const rim = (d, w = 11) => `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="${w}" ${J}/>`;
 export const PIECE = {
-  settlement: ([a, b]) => `<path d="M-17 17V-5L0-21 17-5V17z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/>`,
-  city: ([a, b]) => `<path d="M-27 19V-10L-14-26-1-10V-2H25V19z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/>`,
-  harbor: ([a, b]) => `<path d="M-14 6V-9L0-23 14-9V6z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/><path d="M-26 6H26q-3 15-16 15H-10Q-23 21-26 6z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/>`,
-  ship: ([a, b]) => `<path d="M-3-28v24h-17z M3-24v20h15z" fill="${a}" stroke="${b}" stroke-width="3.500" stroke-linejoin="round"/><path d="M-25 1H25Q20 17 8 17H-9Q-21 17-25 1z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/>`,
-  robber: () => `<path d="M-15 24q0-26 7-32a13 13 0 1 1 16 0q7 6 7 32z" fill="#2c3336" stroke="#fff" stroke-width="3.500" stroke-linejoin="round"/>`,
-  pirate: () => `<path d="M-3-30v26h-20z M3-25v21h17z" fill="#2c3336" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M-28 1H28Q22 20 9 20H-10Q-24 20-28 1z" fill="#2c3336" stroke="#fff" stroke-width="3.500" stroke-linejoin="round"/>`,
-  knight: ([a, b], n = 1) => `<path d="M-18-20H18V2Q18 17 0 25Q-18 17-18 2z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/><g fill="${a === '#ffffff' ? '#333' : '#fff'}">${Array.from({ length: n }, (_, i) => `<circle cx="${(i - (n - 1) / 2) * 11}" cy="-1" r="4.500"/>`).join('')}</g>`,
-  crew: ([a, b]) => `<circle cx="0" cy="-10" r="9" fill="${a}" stroke="${b}" stroke-width="4"/><path d="M-13 18Q-13 0 0 0T13 18z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/>`,
-  wagon: ([a, b]) => `<path d="M-24-2Q-22-20 0-20T24-2V9H-24z" fill="${a}" stroke="${b}" stroke-width="4" stroke-linejoin="round"/><g fill="#fff" stroke="${b}" stroke-width="4"><circle cx="-13" cy="13" r="7"/><circle cx="13" cy="13" r="7"/></g>`,
-  barbarian: () => `<path d="M-14 20Q-14 0 0 0T14 20z" fill="#6b4a2f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cy="-8" r="10" fill="#6b4a2f" stroke="#fff" stroke-width="3"/><path d="M-10-12q-9-2-8-11M10-12q9-2 8-11" stroke="#6b4a2f" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-  ok: () => `<circle r="17" fill="#1d7a55" stroke="#fff" stroke-width="4"/><path d="M-7 0l5 6 9-11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
-  no: () => `<circle r="17" fill="#b8301b" stroke="#fff" stroke-width="4"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  settlement: (c) => { const [a, b, l, d] = tones(c); return `${rim('M-25 21V-7L-9-26H11L26-8V21z')}<g stroke="${b}" stroke-width="4" ${J}><path d="M8-7H26V21H8z" fill="${d}"/><path d="M-9-26H11L26-7H8z" fill="${l}"/><path d="M-25 21V-7L-9-26 8-7V21z" fill="${a}"/></g>`; },
+  city: (c) => { const [a, b, l, d] = tones(c); return `${rim('M-36 24V-15L-21-35H-5L9-16V-6H33L38 4V24z')}<g stroke="${b}" stroke-width="4" ${J}><path d="M-5-15H9V24H-5z" fill="${d}"/><path d="M-21-35H-5L9-15H-5z" fill="${l}"/><path d="M-5 4H38V24H-5z" fill="${a}"/><path d="M-5 4V-6H33L38 4z" fill="${l}"/><path d="M-36 24V-15L-21-35-5-15V24z" fill="${a}"/></g>`; },
+  harbor: (c) => { const [a, b, l, d] = tones(c); return `${rim('M-19 6V-11L-6-28H9L21-12V6H34Q30 27 16 27H-16Q-30 27-34 6z')}<g stroke="${b}" stroke-width="4" ${J}><path d="M7-11H21V6H7z" fill="${d}"/><path d="M-6-28H9L21-11H7z" fill="${l}"/><path d="M-19 6V-11L-6-28 7-11V6z" fill="${a}"/><path d="M-34 6H34Q30 27 16 27H-16Q-30 27-34 6z" fill="${d}"/></g>`; },
+  ship: (c) => { const [a, b, l, d] = tones(c); return `${rim('M-2-37L-24 0H-32Q-28 23-12 23H12Q28 23 32 0H22z')}<g stroke="${b}" stroke-width="4" ${J}><path d="M-3-36V-4H-23z" fill="${l}"/><path d="M4-30Q22-20 21-4H4z" fill="${a}"/><path d="M-32 2H32Q28 23 12 23H-12Q-28 23-32 2z" fill="${d}"/></g>`; },
+  robber: () => `${rim('M-20 32Q-20 4-10-6A16 16 0 1 1 10-6Q20 4 20 32z', 10)}<path d="M-20 32Q-20 4-10-6A16 16 0 1 1 10-6Q20 4 20 32z" fill="#3a4246" stroke="#14191b" stroke-width="4" ${J}/><path d="M-11 25Q-11 6-5-1M-9-20q2-7 8-8" fill="none" stroke="#7d888d" stroke-width="5" ${J}/>`,
+  pirate: () => `${rim('M-22-31Q2-38 24-31 30-16 24-3V2H36Q30 25 14 25H-14Q-30 25-36 2H-22V-3Q-14-17-22-31z', 10)}<g stroke="#14191b" stroke-width="4" ${J}><path d="M-22-31Q2-38 24-31 30-16 24-3 0-9-22-3-14-17-22-31z" fill="#3a4246"/><path d="M-36 2H36Q30 25 14 25H-14Q-30 25-36 2z" fill="#6b4a2f"/></g><g fill="#fff"><path d="M-6-26a9 9 0 0 1 18 0q0 5-4 7v5H-2v-5q-4-2-4-7z"/></g><g fill="#14191b"><circle cx="-.5" cy="-24" r="2.600"/><circle cx="6.500" cy="-24" r="2.600"/></g>`,
+  knight: (c, n = 1) => { const [a, b, l] = tones(c); const s = 'M-23-25Q-10-24 0-31 10-24 23-25V2Q22 20 0 31-22 20-23 2z'; return `${rim(s)}<path d="${s}" fill="${a}"/><path d="M-23-25Q-10-24 0-31V31Q-22 20-23 2z" fill="${l}"/><path d="${s}" fill="none" stroke="${b}" stroke-width="4" ${J}/><g fill="#fff" stroke="${b}" stroke-width="3">${Array.from({ length: n }, (_, i) => `<circle cx="${(i - (n - 1) / 2) * 13}" cy="0" r="6"/>`).join('')}</g>`; },
+  crew: (c) => { const [a, b, l] = tones(c); return `${rim('M-17 24Q-17 2-6-2A12 12 0 1 1 6-2Q17 2 17 24z')}<g stroke="${b}" stroke-width="4" ${J}><path d="M-17 24Q-17 0 0 0T17 24z" fill="${a}"/><circle cy="-12" r="11" fill="${l}"/></g>`; },
+  wagon: (c) => { const [a, b, l, d] = tones(c); return `${rim('M-31 10V-6Q-30-30 0-30T31-6V10z')}<g stroke="${b}" stroke-width="4" ${J}><path d="M-31-4Q-30-30 0-30T31-4z" fill="${l}"/><path d="M-11-28Q-15-16-14-4M11-28Q15-16 14-4" fill="none"/><path d="M-31-4H31V11H-31z" fill="${a}"/></g><g fill="#fff" stroke="${b}" stroke-width="4"><circle cx="-17" cy="15" r="9"/><circle cx="17" cy="15" r="9"/></g><g fill="${b}"><circle cx="-17" cy="15" r="2.500"/><circle cx="17" cy="15" r="2.500"/></g>`; },
+  barbarian: () => `${rim('M-19 28Q-19 6-9 2-14-2-14-10-28-12-26-30-20-22-12-22 0-32 12-22 20-22 26-30 28-12 14-10 14-2 9 2 19 6 19 28z', 9)}<g stroke="#2e1c0f" stroke-width="4" ${J}><path d="M-19 28Q-19 4 0 4T19 28z" fill="#8a5a34"/><path d="M-13-16Q-27-14-26-30-19-22-11-23zM13-16Q27-14 26-30 19-22 11-23z" fill="#f4ead6"/><path d="M-13-10H13Q13 7 0 9-13 7-13-10z" fill="#f0bf95"/><path d="M-15-9Q-15-27 0-27T15-9z" fill="#7d888d"/></g>`,
+  ok: () => `<circle r="19" fill="#1d7a55" stroke="#fff" stroke-width="4"/><path d="M-8 0l6 7L8-6" fill="none" stroke="#fff" stroke-width="5" ${J}/>`,
+  no: () => `<circle r="19" fill="#b8301b" stroke="#fff" stroke-width="4"/><path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" stroke-width="5" ${J}/>`,
   dot: () => `<circle r="9" fill="#fff" stroke="#16343a" stroke-width="4"/>`,
 };
 
@@ -113,36 +115,53 @@ export function portMark(p) {
   const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const d = Math.hypot(m[0] - cx, m[1] - cy);
   const u = [(m[0] - cx) / d, (m[1] - cy) / d];
-  const o = p.out || 66;
+  const o = p.out || 62, R = 43;
   const x = m[0] + u[0] * o, y = m[1] + u[1] * o;
-  const any = p.type === 'any';
-  const T = any ? null : TERRAIN[RES_TERRAIN[p.type]];
-  const dock = [a, b].map((c) => `<path d="M${f(c[0] + (c[0] - m[0]) * -0.1)} ${f(c[1] + (c[1] - m[1]) * -0.1)}L${f(x + (c[0] - m[0]) * 0.32)} ${f(y + (c[1] - m[1]) * 0.32)}"/>`).join('');
-  return `<g><title>${any ? 'Port, any three alike for one' : 'Port, two ' + p.type + ' for one'}</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round">${dock}</g><circle cx="${f(x)}" cy="${f(y)}" r="36" fill="${any ? '#fffaf0' : T.fill}" stroke="#fffaf0" stroke-width="5"/>` +
-    (any
-      ? `<text x="${f(x)}" y="${f(y + 9)}" text-anchor="middle" font-size="27" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">3:1</text>`
-      : `<g transform="translate(${f(x)} ${f(y - 9)}) scale(.5)">${ART[RES_TERRAIN[p.type]]}</g><rect x="${f(x - 20)}" y="${f(y + 8)}" width="40" height="22" rx="7" fill="#fffaf0"/><text x="${f(x)}" y="${f(y + 26)}" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">2:1</text>`) + '</g>';
+  const any = p.type === 'any', t = any ? null : RES_TERRAIN[p.type];
+  const pier = [a, b].map((c) => { const s = [c[0] + u[0] * 4 - (c[0] - m[0]) * 0.06, c[1] + u[1] * 4 - (c[1] - m[1]) * 0.06], n = [x + (c[0] - m[0]) * 0.42, y + (c[1] - m[1]) * 0.42]; return `M${s.map(f).join(' ')}L${n.map(f).join(' ')}`; }).join('');
+  const T = (dy, n, s) => `<text x="${f(x)}" y="${f(y + dy)}" text-anchor="middle" font-size="${n}" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">${s}</text>`;
+  return `<g><title>${any ? 'Port, any three alike for one' : 'Port, two ' + p.type + ' for one'}</title><g fill="none"><path d="${pier}" stroke="#5b3413" stroke-width="17" stroke-linecap="round"/><path d="${pier}" stroke="#c58a4c" stroke-width="10" stroke-dasharray="7 3"/></g>` +
+    `<circle cx="${f(x)}" cy="${f(y)}" r="${R}" fill="${any ? '#fffaf0' : FILL[t][0]}" stroke="#5b3413" stroke-width="11"/><circle cx="${f(x)}" cy="${f(y)}" r="${R}" fill="none" stroke="#fffaf0" stroke-width="6"/>` +
+    (any ? T(12, 36, '3:1') : `<g transform="translate(${f(x)} ${f(y - 9)}) scale(${t === 'pasture' ? 0.48 : 0.54})"><use href="#a-${t === 'forest' ? 'tree' : t}"/></g><rect x="${f(x - 28)}" y="${f(y + 17)}" width="56" height="32" rx="10" fill="#fffaf0" stroke="#5b3413" stroke-width="3"/>${T(43, 29, '2:1')}`) + '</g>';
 }
 
-export function edgePiece(p) {
+// Room each piece takes up, rim included: left, top, right, bottom
+const BOX = { settlement: [30, 31, 31, 26], city: [41, 40, 43, 29], harbor: [39, 33, 39, 32], ship: [37, 42, 37, 28], knight: [28, 36, 28, 36], crew: [22, 29, 22, 29], wagon: [36, 35, 36, 29], barbarian: [33, 37, 33, 33], robber: [25, 39, 25, 37], pirate: [41, 41, 41, 30], ok: [21, 21, 21, 21], no: [21, 21, 21, 21], dot: [11, 11, 11, 11] };
+// Draws a piece at x, y. If it would cover a number, it moves aside a little, and shrinks only if that is not enough.
+function place(p, x, y, k, nums, reach = 15) {
+  const B = BOX[p.type];
+  let px = x, py = y;
+  for (let z = k; ; z -= 0.05) {
+    px = x; py = y;
+    for (let i = 0; i < 12; i++) for (const [cx, cy, , r] of nums) {
+      const nx = Math.max(px - B[0] * z, Math.min(cx, px + B[2] * z)), ny = Math.max(py - B[1] * z, Math.min(cy, py + B[3] * z));
+      const over = r + 3 - Math.hypot(nx - cx, ny - cy);
+      if (over > 0.01) { const d = Math.hypot(px - cx, py - cy) || 1; px += ((px - cx) / d) * over; py += ((py - cy) / d) * over; }
+    }
+    k = z;
+    if (Math.hypot(px - x, py - y) <= reach || z < 0.7) break;
+  }
+  return `<g class="pc" transform="translate(${f(px)} ${f(py)}) scale(${+k.toFixed(2)})">${PIECE[p.type](PLAYER[p.color || 'red'], p.level)}</g>`;
+}
+export function edgePiece(p, nums = []) {
   const [a, b] = edgeEnds(...p.at);
   const c = PLAYER[p.color || 'red'];
   const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const l = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t].map(f).join(' ');
   if (p.type === 'road' || p.type === 'bridge') {
-    const w = p.type === 'bridge' ? 30 : 17;
-    return `<g stroke-linecap="${p.type === 'bridge' ? 'butt' : 'round'}"><path d="M${l(0.2)}L${l(0.8)}" stroke="${c[1]}" stroke-width="${w}"/><path d="M${l(0.21)}L${l(0.79)}" stroke="${c[0]}" stroke-width="${w - 8}"/>${p.type === 'bridge' ? `<path d="M${l(0.25)}L${l(0.75)}" stroke="${c[1]}" stroke-width="${w - 10}" stroke-dasharray="4 8"/>` : ''}</g>`;
+    const [m1, b1, l1] = tones(c), br = p.type === 'bridge', w = br ? 36 : 21;
+    return `<g stroke-linecap="${br ? 'butt' : 'round'}"><path d="M${l(0.2)}L${l(0.8)}" stroke="#fff" stroke-width="${w + 7}"/><path d="M${l(0.2)}L${l(0.8)}" stroke="${b1}" stroke-width="${w}"/><path d="M${l(0.2)}L${l(0.8)}" stroke="${m1}" stroke-width="${w - 8}"/>${br ? `<path d="M${l(0.25)}L${l(0.75)}" stroke="${b1}" stroke-width="${w - 10}" stroke-dasharray="4 8"/>` : ''}</g>`;
   }
   if (p.type === 'hint') return `<path d="M${l(0.18)}L${l(0.82)}" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 15"/>`;
-  return `<g transform="translate(${f(m[0])} ${f(m[1])}) scale(${p.scale || 1})">${PIECE[p.type](c, p.level)}</g>`;
+  return place(p, m[0], m[1], p.scale || 1, nums);
 }
-export function cornerPiece(p) {
+export function cornerPiece(p, nums = []) {
   const [x, y] = corner(...p.at);
-  return `<g transform="translate(${f(x)} ${f(y)}) scale(${p.scale || 1})">${PIECE[p.type](PLAYER[p.color || 'red'], p.level)}</g>`;
+  return place(p, x, y, p.scale || 1, nums);
 }
-export function hexPiece(p) {
+export function hexPiece(p, nums = []) {
   const [x, y] = center(...p.at);
-  return `<g transform="translate(${f(x + (p.dx || 0))} ${f(y + (p.dy || 0))}) scale(${p.scale || 1.3})">${PIECE[p.type](PLAYER[p.color || 'red'], p.level)}</g>`;
+  return place(p, x + (p.dx || 0), y + (p.dy || 0), p.scale || 1.2, nums, 34);
 }
 
 // Coast edges of a set of land hexes, clockwise from the west side of the top row. `isLand(q,r)` decides what counts.
@@ -168,6 +187,13 @@ export function coastLoop(hexes) {
   return loops;
 }
 
+// Outline that wraps a set of tiles
+function wrap(hexes) {
+  const pts = hexes.flatMap((h) => [0, 1, 2, 3, 4, 5].map((i) => corner(h.q, h.r, i))).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (l) => { const o = []; for (const c of l) { while (o.length > 1 && (o.at(-1)[0] - o.at(-2)[0]) * (c[1] - o.at(-2)[1]) - (o.at(-1)[1] - o.at(-2)[1]) * (c[0] - o.at(-2)[0]) <= 0.01) o.pop(); o.push(c); } return o.slice(0, -1); };
+  return `M${[...half(pts), ...half(pts.slice().reverse())].map((c) => c.map(f).join(' ')).join('L')}Z`;
+}
+
 export function drawing({ hexes = [], ports = [], edges = [], corners = [], onHex = [], extra = '', pad = 14, above = 0, water = false, title = '', crop }) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const h of hexes) for (let i = 0; i < 6; i++) { const [x, y] = corner(h.q, h.r, i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -175,10 +201,14 @@ export function drawing({ hexes = [], ports = [], edges = [], corners = [], onHe
   let p = pad;
   let back = '';
   if (water === 'frame') {
-    // sea frame: a hexagon with room for the ports
-    const h = y1 + 116, a = x1 + 160, b = a - h * 0.5774;
-    back = `<path d="M${[[-a, 0], [-b, -h], [b, -h], [a, 0], [b, h], [-b, h]].map((c) => c.map(f).join(' ')).join('L')}Z" fill="${TERRAIN.sea.fill}" stroke="${TERRAIN.sea.fill}" stroke-width="34" stroke-linejoin="round"/>`;
-    x0 = -a - 17; x1 = a + 17; y0 = -h - 17; y1 = h + 17; p = 2;
-  } else if (water) back = `<g fill="${TERRAIN.sea.fill}" stroke="${TERRAIN.sea.fill}" stroke-width="${water === true ? 190 : water}" stroke-linejoin="round">${hexes.map((h) => `<path d="${hexPath(h.q, h.r)}"/>`).join('')}</g>`;
-  return `<svg class="board" viewBox="${f(x0 - p)} ${f(y0 - p - above)} ${f(x1 - x0 + 2 * p)} ${f(y1 - y0 + 2 * p + above)}" role="img" aria-label="${title.replace(/"/g, '&quot;')}">${back}${hexes.map((h) => hexTile(onHex.some((o) => o.type === 'robber' && !o.dy && o.at[0] === h.q && o.at[1] === h.r && h.t === 'desert') ? { ...h, art: false } : h)).join('')}${ports.map(portMark).join('')}${edges.map(edgePiece).join('')}${onHex.map(hexPiece).join('')}${corners.map(cornerPiece).join('')}${extra}</svg>`;
+    // beach, shallow water, then the sea, all following the coast
+    const ring = (w, c) => `<g fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round">${hexes.map((h) => `<path d="${hexPath(h.q, h.r)}"/>`).join('')}</g>`;
+    const hull = wrap(hexes);
+    const sea = (w, c) => `<path d="${hull}" fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    back = sea(248, '#3f97ba') + sea(232, TERRAIN.sea.fill) + ring(62, '#7cc4dc') + ring(26, SAND);
+    p = 126;
+  } else if (water) back = `<path d="${wrap(hexes)}" fill="${TERRAIN.sea.fill}" stroke="${TERRAIN.sea.fill}" stroke-width="${water}" stroke-linejoin="round"/>`;
+  if (+water) p = Math.max(p, water / 2 + 2);
+  const nums = hexes.flatMap(discs), all = (l, fn) => l.map((x) => fn(x, nums)).join('');
+  return `<svg class="board" viewBox="${f(x0 - p)} ${f(y0 - p - above)} ${f(x1 - x0 + 2 * p)} ${f(y1 - y0 + 2 * p + above)}" role="img" aria-label="${title.replace(/"/g, '&quot;')}">${back}${hexes.map((h) => hexTile(onHex.some((o) => o.type === 'robber' && !o.dy && o.at[0] === h.q && o.at[1] === h.r && h.t === 'desert') ? { ...h, art: false } : h)).join('')}${ports.map(portMark).join('')}${all(edges, edgePiece)}${all(onHex, hexPiece)}${all(corners, cornerPiece)}${extra}</svg>`;
 }
