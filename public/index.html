@@ -2,232 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Catan Rules Guide — Base Game, Seafarers &amp; Board Randomizer</title>
-<meta name="description" content="Explore illustrated Catan base-game and Seafarers rules, or generate a board for your next game with the free Catan board randomizer.">
-<meta name="keywords" content="Catan rules, how to play Catan, Catan rules for beginners, Catan rules explained, Catan quick guide, Catan rules simplified, settlers of Catan rules, Catan board game rules">
-<meta name="author" content="codebykrishna">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catan Rules Guide: Base Game, Expansions &amp; Board Randomizer</title>
+<meta name="description" content="Clear Catan rules for the base game, Seafarers, Cities &amp; Knights, Traders &amp; Barbarians and Explorers &amp; Pirates, plus a free random board generator.">
 <link rel="canonical" href="https://catanrulesguide.com/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Catan Rules Guide — Base Game, Seafarers &amp; Board Randomizer">
-<meta property="og:description" content="Explore illustrated Catan base-game and Seafarers rules, or generate a board for your next game with the free Catan board randomizer.">
-<meta property="og:url" content="https://catanrulesguide.com/">
 <meta property="og:site_name" content="Catan Rules Guide">
-<meta property="og:image" content="https://catanrulesguide.com/og-image.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:title" content="Catan Rules Guide: Base Game, Expansions &amp; Board Randomizer">
+<meta property="og:description" content="Clear Catan rules for the base game, Seafarers, Cities &amp; Knights, Traders &amp; Barbarians and Explorers &amp; Pirates, plus a free random board generator.">
+<meta property="og:url" content="https://catanrulesguide.com/">
+<meta property="og:image" content="https://catanrulesguide.com/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Catan Rules Guide — Base Game, Seafarers &amp; Board Randomizer">
-<meta name="twitter:description" content="Explore illustrated Catan base-game and Seafarers rules, or generate a board for your next game with the free Catan board randomizer.">
-<meta name="twitter:image" content="https://catanrulesguide.com/og-image.png">
-<meta name="theme-color" content="#2a6b7c">
+<meta name="twitter:creator" content="@latentengineer_">
+<meta name="theme-color" content="#16343a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"/>
-<style>
-  .section-label i, .guide-card-body h2 i, .guide-card-cta i, .coming-soon-track i, .footer i { vertical-align:-1px; }
-  .section-label i { font-size:1.3rem; margin-right:4px; }
-  .guide-card-body h2 i { font-size:1.2rem; margin-right:4px; }
-  .guide-card-cta i { font-size:1rem; transition:transform 0.2s; }
-  .guide-card:hover .guide-card-cta i { transform:translateX(4px); }
-  .coming-soon-track i { font-size:0.92rem; margin-right:2px; }
-  :root { --sand:#f5e6c8;--sand-light:#faf3e6;--sand-dark:#e8d5a8;--ocean:#2a6b7c;--ocean-deep:#1a4a57;--ocean-light:#3a8b9c;--text:#2a2520;--text-light:#6a6560;--white:#fffef9; }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'DM Sans',sans-serif;background:var(--sand-light);color:var(--text);line-height:1.7;min-height:100vh;}
-  .hero{background:linear-gradient(135deg,var(--ocean-deep) 0%,var(--ocean) 40%,var(--ocean-light) 100%);color:var(--white);padding:60px 24px 48px;text-align:center;position:relative;overflow:hidden;}
-  .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,0.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(255,255,255,0.04) 0%,transparent 40%);animation:drift 20s ease-in-out infinite;}
-  @keyframes drift{0%,100%{transform:translate(0,0);}50%{transform:translate(-3%,2%);}}
-  .hero-logo{width:80px;height:80px;border-radius:18px;margin:0 auto 16px;display:block;position:relative;z-index:1;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.3));}
-  .hero h1{font-family:'Crimson Pro',serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-0.02em;position:relative;z-index:1;}
-  .hero h1 span{color:#f0c040;}
-  .hero p{font-size:1.05rem;opacity:0.85;margin-top:8px;position:relative;z-index:1;max-width:500px;margin-left:auto;margin-right:auto;}
-  .container{max-width:900px;margin:0 auto;padding:0 24px;}
-  .section-label{font-family:'Crimson Pro',serif;font-size:1.5rem;font-weight:700;color:var(--ocean-deep);margin:40px 0 20px;padding-left:4px;}
-  .guides-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:20px;}
-  .guide-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(42,43,37,0.10);border:1px solid var(--sand-dark);transition:transform 0.2s,box-shadow 0.3s;cursor:pointer;text-decoration:none;color:inherit;display:flex;flex-direction:column;}
-  .guide-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(42,43,37,0.16);}
-  .guide-card-hero{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
-  .guide-card-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column;}
-  .guide-card-body h2{font-family:'Crimson Pro',serif;font-size:1.4rem;font-weight:700;color:var(--ocean-deep);margin-bottom:6px;}
-  .guide-card-body p{font-size:0.9rem;color:var(--text-light);margin-bottom:14px;flex:1;}
-  .guide-card-tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:0.72rem;font-weight:600;}
-  .tag-green{background:#e8f5e9;color:#2e7d32;} .tag-blue{background:#e3f2fd;color:#1565c0;} .tag-orange{background:#fff3e0;color:#e65100;} .tag-purple{background:#f3e5f5;color:#7b1fa2;}
-  .guide-card-cta{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--sand-dark);font-size:0.88rem;font-weight:600;color:var(--ocean);}
-  .guide-card-cta span{font-size:1.1rem;transition:transform 0.2s;}
-  .guide-card:hover .guide-card-cta span{transform:translateX(4px);}
-  .coming-soon-bar{background:var(--ocean-deep);overflow:hidden;white-space:nowrap;position:relative;}
-  .coming-soon-bar::before,.coming-soon-bar::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;}
-  .coming-soon-bar::before{left:0;background:linear-gradient(to right,var(--ocean-deep),transparent);}
-  .coming-soon-bar::after{right:0;background:linear-gradient(to left,var(--ocean-deep),transparent);}
-  .coming-soon-track{display:inline-flex;animation:scroll-left 20s linear infinite;padding:10px 0;}
-  .coming-soon-track span{font-family:'Crimson Pro',serif;font-size:0.92rem;color:rgba(255,255,255,0.75);margin:0 24px;letter-spacing:0.02em;}
-  .coming-soon-track .cs-label{font-weight:700;color:#f0c040;text-transform:uppercase;font-size:0.78rem;font-family:'DM Sans',sans-serif;letter-spacing:0.08em;}
-  .coming-soon-track .cs-sep{opacity:0.3;font-weight:300;}
-  @keyframes scroll-left{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-  .footer{text-align:center;padding:40px 24px;color:var(--text-light);font-size:0.82rem;border-top:1px solid var(--sand-dark);margin-top:40px;}
-  @media(max-width:600px){.hero{padding:48px 20px 36px;}.guides-grid{grid-template-columns:1fr;}}
-  @media(prefers-color-scheme:dark){
-    :root{--sand:#2a2520;--sand-light:#1e1a16;--sand-dark:#3a3530;--text:#e8e4de;--text-light:#a8a4a0;--white:#252220;}
-    .guide-card{border-color:#3a3530;}.guide-card-body h2{color:var(--ocean-light);}.guide-card-cta{border-top-color:#3a3530;color:var(--ocean-light);}
-    .tag-green{background:#1b3a1e;color:#81c784;}.tag-blue{background:#1a2a3a;color:#64b5f6;}.tag-orange{background:#3a2510;color:#ffb74d;}.tag-purple{background:#2a1a2e;color:#ce93d8;}
-    .coming-soon-bar{background:#1a1510;}.coming-soon-bar::before{background:linear-gradient(to right,#1a1510,transparent);}.coming-soon-bar::after{background:linear-gradient(to left,#1a1510,transparent);}
-    .section-label{color:var(--ocean-light);}.footer{border-top-color:#3a3530;}
-  }
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Catan Rules Guide",
-  "url": "https://catanrulesguide.com/",
-  "description": "Explore illustrated Catan base-game and Seafarers rules, or generate a board for your next game with the free Catan board randomizer.",
-  "potentialAction": {
-    "@type": "ReadAction",
-    "target": "https://catanrulesguide.com/base"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What are the basic rules of Catan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In Catan, players collect resources (brick, lumber, wool, grain, ore) by rolling dice and build settlements, cities, and roads to earn 10 victory points. On your turn you roll dice, collect resources, trade with others, and build. The first player to reach 10 victory points wins."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do you play Catan for beginners?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Start by placing two settlements and two roads on the board. Each turn: roll two dice, collect resources from hexes adjacent to your settlements matching the number rolled, then trade and build. Build roads (brick + lumber), settlements (brick + lumber + wool + grain), and cities (3 ore + 2 grain). First to 10 points wins."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens when you roll a 7 in Catan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "When a 7 is rolled, any player with more than 7 resource cards must discard half (rounded down). Then the player who rolled moves the robber to any hex, blocking its production, and steals one random resource card from a player with a settlement or city on that hex."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many players can play Catan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The base game of Catan supports 3-4 players. With the 5-6 player extension, you can play with up to 6 players. The Seafarers expansion and other expansions also have their own 5-6 player extensions."
-      }
-    }
-  ]
-}
-</script>
+<link rel="preload" href="/assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Catan Rules Guide","url":"https://catanrulesguide.com/"}</script>
 </head>
-<body>
-<header class="hero">
-  <img src="/logo.png" alt="Catan Rules Guide" class="hero-logo" width="80" height="80">
-  <h1>Catan <span>Rules Guide</span></h1>
-  <p>Learn the Catan base game and Seafarers expansion, or generate a board for your next game.</p>
-</header>
-<div class="coming-soon-bar" aria-label="Coming soon expansions">
-  <div class="coming-soon-track">
-    <span class="cs-label">Coming Soon</span><span class="cs-sep">|</span><span><i class="ph ph-sword"></i> Cities & Knights</span><span class="cs-sep">|</span><span><i class="ph ph-path"></i> Traders & Barbarians</span><span class="cs-sep">|</span><span><i class="ph ph-skull"></i> Explorers & Pirates</span>
-    <span class="cs-sep">·</span>
-    <span class="cs-label">Coming Soon</span><span class="cs-sep">|</span><span><i class="ph ph-sword"></i> Cities & Knights</span><span class="cs-sep">|</span><span><i class="ph ph-path"></i> Traders & Barbarians</span><span class="cs-sep">|</span><span><i class="ph ph-skull"></i> Explorers & Pirates</span>
-    <span class="cs-sep">·</span>
-    <span class="cs-label">Coming Soon</span><span class="cs-sep">|</span><span><i class="ph ph-sword"></i> Cities & Knights</span><span class="cs-sep">|</span><span><i class="ph ph-path"></i> Traders & Barbarians</span><span class="cs-sep">|</span><span><i class="ph ph-skull"></i> Explorers & Pirates</span>
-    <span class="cs-sep">·</span>
-    <span class="cs-label">Coming Soon</span><span class="cs-sep">|</span><span><i class="ph ph-sword"></i> Cities & Knights</span><span class="cs-sep">|</span><span><i class="ph ph-path"></i> Traders & Barbarians</span><span class="cs-sep">|</span><span><i class="ph ph-skull"></i> Explorers & Pirates</span>
-    <span class="cs-sep">·</span>
-  </div>
-</div>
-<div class="container">
-  <div class="section-label"><i class="ph ph-book-open"></i> Start Here</div>
-  <div class="guides-grid">
-    <a href="/base" class="guide-card">
-      <div class="guide-card-hero" style="background:#1a4a57;height:auto;padding:0;">
-        <picture>
-          <source srcset="/img-base-box.webp" type="image/webp">
-          <img src="/img-base-box.jpeg" alt="Catan Base Game" loading="lazy" style="width:100%;height:auto;display:block;">
-        </picture>
-      </div>
-      <div class="guide-card-body">
-        <h2><i class="ph ph-island"></i> Catan Base Game Rules</h2>
-        <p>The complete rules for the original game. Setup, resources, trading, robber, development cards, building costs, winning — plus a searchable Almanac and interactive dice roller.</p>
-        <div class="guide-card-tags">
-          <span class="tag tag-green">Beginner Friendly</span>
-          <span class="tag tag-blue">3–4 Players</span>
-          <span class="tag tag-orange">10 VP to Win</span>
-        </div>
-      </div>
-      <div class="guide-card-cta">Read the Base Game Guide <i class="ph ph-arrow-right"></i></div>
-    </a>
-  </div>
-  <div class="section-label"><i class="ph ph-anchor"></i> Expansions</div>
-  <div class="guides-grid">
-    <a href="/seafarers" class="guide-card">
-      <div class="guide-card-hero" style="background:#0e3650;height:auto;padding:0;">
-        <picture>
-          <source srcset="/img-seafarers-box.webp" type="image/webp">
-          <img src="/img-seafarers-box.jpg" alt="Catan Seafarers Expansion" loading="lazy" style="width:100%;height:auto;display:block;">
-        </picture>
-      </div>
-      <div class="guide-card-body">
-        <h2><i class="ph ph-sailboat"></i> Seafarers</h2>
-        <p>Ships, pirate, gold hexes, fog tiles, and 9 unique scenarios. The simplest expansion — explore new islands across the ocean.</p>
-        <div class="guide-card-tags">
-          <span class="tag tag-green">Easy Expansion</span>
-          <span class="tag tag-blue">3–4 Players</span>
-          <span class="tag tag-orange">12–14 VP</span>
-        </div>
-      </div>
-      <div class="guide-card-cta">Read the Seafarers Guide <i class="ph ph-arrow-right"></i></div>
-    </a>
-  </div>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg class="logo" viewBox="-29 -28 58 56" aria-hidden="true"><path d="M-9.5 -26.6L-0.8 -21.5L-0.8 -11.5L-9.5 -6.4L-18.3 -11.5L-18.3 -21.6Z" fill="#e0a93a"/><path d="M9.5 -26.6L18.3 -21.5L18.3 -11.5L9.5 -6.4L0.8 -11.5L0.8 -21.6Z" fill="#f4c04b"/><path d="M-19.1 -10.1L-10.3 -5.0L-10.3 5.0L-19.1 10.1L-27.8 5.0L-27.8 -5.1Z" fill="#2f8f88"/><path d="M9.5 6.4L18.3 11.5L18.3 21.5L9.5 26.6L0.8 21.5L0.8 11.4Z" fill="#4fb3a0"/><path d="M-9.5 6.4L-0.8 11.5L-0.8 21.5L-9.5 26.6L-18.3 21.5L-18.3 11.4Z" fill="#2a7a78"/></svg><span>Catan Rules Guide</span></a>
+<nav class="links" id="menu" aria-label="Games"><a href="/base">Base game</a><a href="/seafarers">Seafarers</a><a href="/cities-and-knights">Cities &amp; Knights</a><a href="/traders-and-barbarians">Traders &amp; Barbarians</a><a href="/explorers-and-pirates">Explorers &amp; Pirates</a><a href="/5-6-players">5–6 players</a><a href="/randomizer">Randomizer</a></nav>
+<button class="plain find" type="button" data-search aria-label="Search the rules"><svg class="ui " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
+<button class="plain burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ui " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ui " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></header>
+<main id="main">
+<div class="sea"><div class="wrap"><div><h1>Catan rules, made clear</h1><p>Learn a game in a few minutes, or settle a question while you play.</p><button class="field" type="button" data-search><svg class="ui " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>Search the rules</span></button></div><svg class="board" viewBox="-612 -535 1224 1070" role="img" aria-label="A Catan island of 19 tiles, with numbers and ports"><path d="M-593 0L-295.1 -516L295.1 -516L593 0L295.1 516L-295.1 516Z" fill="#4f9db3" stroke="#4f9db3" stroke-width="34" stroke-linejoin="round"/><g><title>Pasture 5</title><path d="M-173.2 -397.5L-88.8 -348.8L-88.8 -251.3L-173.2 -202.5L-257.6 -251.3L-257.6 -348.8Z" fill="#8fc45f" stroke="#74a848" stroke-width="3"/><g transform="translate(-173.2 -340) scale(.92)"><g fill="#2f4c22"><path d="M-14 12h6v15h-6zM10 12h6v15h-6z"/><circle cx="30" cy="-7" r="10"/></g><path d="M-24 14a13 13 0 0 1-4-25 14 14 0 0 1 20-10 15 15 0 0 1 22 2 13 13 0 0 1 12 14 12 12 0 0 1-8 19z" fill="#fdfcf4"/><circle cx="33" cy="-9" r="2" fill="#fdfcf4"/></g><circle cx="-173.2" cy="-273" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="-173.2" y="-264.1" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">5</text><circle cx="-184.3" cy="-254.5" r="2.8"/><circle cx="-176.9" cy="-254.5" r="2.8"/><circle cx="-169.5" cy="-254.5" r="2.8"/><circle cx="-162.1" cy="-254.5" r="2.8"/></g></g><g><title>Desert</title><path d="M0 -397.5L84.4 -348.8L84.4 -251.3L0 -202.5L-84.4 -251.3L-84.4 -348.8Z" fill="#e6d5a6" stroke="#cdba87" stroke-width="3"/></g><g><title>Fields 3</title><path d="M173.2 -397.5L257.6 -348.8L257.6 -251.3L173.2 -202.5L88.8 -251.3L88.8 -348.8Z" fill="#efbf45" stroke="#d3a22c" stroke-width="3"/><g transform="translate(173.2 -340) scale(.92)"><g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g></g><circle cx="173.2" cy="-273" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="173.2" y="-264.1" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">3</text><circle cx="169.5" cy="-254.5" r="2.8"/><circle cx="176.9" cy="-254.5" r="2.8"/></g></g><g><title>Mountains 4</title><path d="M-259.8 -247.5L-175.4 -198.8L-175.4 -101.3L-259.8 -52.5L-344.2 -101.3L-344.2 -198.8Z" fill="#83919b" stroke="#697780" stroke-width="3"/><g transform="translate(-259.8 -190) scale(.92)"><path d="M-42 26l26-44 15 22 11-16L42 26z" fill="#48555d"/><path d="M-16-18l-10 17 7-4 5 5 5-6 6 4zM10-12l-7 10 6-2 4 4 5-5z" fill="#fff"/></g><circle cx="-259.8" cy="-123" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="-259.8" y="-114.1" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">4</text><circle cx="-267.2" cy="-104.5" r="2.8"/><circle cx="-259.8" cy="-104.5" r="2.8"/><circle cx="-252.4" cy="-104.5" r="2.8"/></g></g><g><title>Forest 8</title><path d="M-86.6 -247.5L-2.2 -198.8L-2.2 -101.3L-86.6 -52.5L-171 -101.3L-171 -198.8Z" fill="#2f6f4e" stroke="#235a3e" stroke-width="3"/><g transform="translate(-86.6 -190) scale(.92)"><g fill="#1d4a33"><path d="M-26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/><path d="M26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/></g><path d="M0 28l-20 0 12-18h-8l12-18h-6L0-28l10 20H4l12 18H8l12 18z" fill="#a9d3a0"/><path d="M-3 28h6v7h-6z" fill="#1d4a33"/></g><circle cx="-86.6" cy="-123" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#b8301b"><text x="-86.6" y="-114.1" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">8</text><circle cx="-101.4" cy="-104.5" r="2.8"/><circle cx="-94" cy="-104.5" r="2.8"/><circle cx="-86.6" cy="-104.5" r="2.8"/><circle cx="-79.2" cy="-104.5" r="2.8"/><circle cx="-71.8" cy="-104.5" r="2.8"/></g></g><g><title>Hills 5</title><path d="M86.6 -247.5L171 -198.8L171 -101.3L86.6 -52.5L2.2 -101.3L2.2 -198.8Z" fill="#cc6b40" stroke="#ad5430" stroke-width="3"/><g transform="translate(86.6 -190) scale(.92)"><g fill="#fbe3d3"><rect x="-15" y="-24" width="32" height="15" rx="2"/><rect x="-33" y="-6" width="31" height="15" rx="2"/><rect x="2" y="-6" width="31" height="15" rx="2"/><rect x="-42" y="12" width="26" height="15" rx="2"/><rect x="-13" y="12" width="28" height="15" rx="2"/><rect x="18" y="12" width="24" height="15" rx="2"/></g></g><circle cx="86.6" cy="-123" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="86.6" y="-114.1" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">5</text><circle cx="75.5" cy="-104.5" r="2.8"/><circle cx="82.9" cy="-104.5" r="2.8"/><circle cx="90.3" cy="-104.5" r="2.8"/><circle cx="97.7" cy="-104.5" r="2.8"/></g></g><g><title>Mountains 6</title><path d="M259.8 -247.5L344.2 -198.8L344.2 -101.3L259.8 -52.5L175.4 -101.3L175.4 -198.8Z" fill="#83919b" stroke="#697780" stroke-width="3"/><g transform="translate(259.8 -190) scale(.92)"><path d="M-42 26l26-44 15 22 11-16L42 26z" fill="#48555d"/><path d="M-16-18l-10 17 7-4 5 5 5-6 6 4zM10-12l-7 10 6-2 4 4 5-5z" fill="#fff"/></g><circle cx="259.8" cy="-123" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#b8301b"><text x="259.8" y="-114.1" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">6</text><circle cx="245" cy="-104.5" r="2.8"/><circle cx="252.4" cy="-104.5" r="2.8"/><circle cx="259.8" cy="-104.5" r="2.8"/><circle cx="267.2" cy="-104.5" r="2.8"/><circle cx="274.6" cy="-104.5" r="2.8"/></g></g><g><title>Forest 2</title><path d="M-346.4 -97.5L-262 -48.7L-262 48.7L-346.4 97.5L-430.8 48.7L-430.8 -48.8Z" fill="#2f6f4e" stroke="#235a3e" stroke-width="3"/><g transform="translate(-346.4 -40) scale(.92)"><g fill="#1d4a33"><path d="M-26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/><path d="M26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/></g><path d="M0 28l-20 0 12-18h-8l12-18h-6L0-28l10 20H4l12 18H8l12 18z" fill="#a9d3a0"/><path d="M-3 28h6v7h-6z" fill="#1d4a33"/></g><circle cx="-346.4" cy="27" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="-346.4" y="35.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">2</text><circle cx="-346.4" cy="45.5" r="2.8"/></g></g><g><title>Pasture 12</title><path d="M-173.2 -97.5L-88.8 -48.7L-88.8 48.7L-173.2 97.5L-257.6 48.7L-257.6 -48.8Z" fill="#8fc45f" stroke="#74a848" stroke-width="3"/><g transform="translate(-173.2 -40) scale(.92)"><g fill="#2f4c22"><path d="M-14 12h6v15h-6zM10 12h6v15h-6z"/><circle cx="30" cy="-7" r="10"/></g><path d="M-24 14a13 13 0 0 1-4-25 14 14 0 0 1 20-10 15 15 0 0 1 22 2 13 13 0 0 1 12 14 12 12 0 0 1-8 19z" fill="#fdfcf4"/><circle cx="33" cy="-9" r="2" fill="#fdfcf4"/></g><circle cx="-173.2" cy="27" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="-173.2" y="35.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">12</text><circle cx="-173.2" cy="45.5" r="2.8"/></g></g><g><title>Fields 4</title><path d="M0 -97.5L84.4 -48.7L84.4 48.7L0 97.5L-84.4 48.7L-84.4 -48.8Z" fill="#efbf45" stroke="#d3a22c" stroke-width="3"/><g transform="translate(0 -40) scale(.92)"><g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g></g><circle cx="0" cy="27" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="0" y="35.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">4</text><circle cx="-7.4" cy="45.5" r="2.8"/><circle cx="0" cy="45.5" r="2.8"/><circle cx="7.4" cy="45.5" r="2.8"/></g></g><g><title>Fields 11</title><path d="M173.2 -97.5L257.6 -48.7L257.6 48.7L173.2 97.5L88.8 48.7L88.8 -48.8Z" fill="#efbf45" stroke="#d3a22c" stroke-width="3"/><g transform="translate(173.2 -40) scale(.92)"><g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g></g><circle cx="173.2" cy="27" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="173.2" y="35.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">11</text><circle cx="169.5" cy="45.5" r="2.8"/><circle cx="176.9" cy="45.5" r="2.8"/></g></g><g><title>Forest 3</title><path d="M346.4 -97.5L430.8 -48.7L430.8 48.7L346.4 97.5L262 48.7L262 -48.8Z" fill="#2f6f4e" stroke="#235a3e" stroke-width="3"/><g transform="translate(346.4 -40) scale(.92)"><g fill="#1d4a33"><path d="M-26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/><path d="M26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/></g><path d="M0 28l-20 0 12-18h-8l12-18h-6L0-28l10 20H4l12 18H8l12 18z" fill="#a9d3a0"/><path d="M-3 28h6v7h-6z" fill="#1d4a33"/></g><circle cx="346.4" cy="27" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="346.4" y="35.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">3</text><circle cx="342.7" cy="45.5" r="2.8"/><circle cx="350.1" cy="45.5" r="2.8"/></g></g><g><title>Pasture 10</title><path d="M-259.8 52.5L-175.4 101.3L-175.4 198.8L-259.8 247.5L-344.2 198.8L-344.2 101.2Z" fill="#8fc45f" stroke="#74a848" stroke-width="3"/><g transform="translate(-259.8 110) scale(.92)"><g fill="#2f4c22"><path d="M-14 12h6v15h-6zM10 12h6v15h-6z"/><circle cx="30" cy="-7" r="10"/></g><path d="M-24 14a13 13 0 0 1-4-25 14 14 0 0 1 20-10 15 15 0 0 1 22 2 13 13 0 0 1 12 14 12 12 0 0 1-8 19z" fill="#fdfcf4"/><circle cx="33" cy="-9" r="2" fill="#fdfcf4"/></g><circle cx="-259.8" cy="177" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="-259.8" y="185.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">10</text><circle cx="-267.2" cy="195.5" r="2.8"/><circle cx="-259.8" cy="195.5" r="2.8"/><circle cx="-252.4" cy="195.5" r="2.8"/></g></g><g><title>Hills 6</title><path d="M-86.6 52.5L-2.2 101.3L-2.2 198.8L-86.6 247.5L-171 198.8L-171 101.2Z" fill="#cc6b40" stroke="#ad5430" stroke-width="3"/><g transform="translate(-86.6 110) scale(.92)"><g fill="#fbe3d3"><rect x="-15" y="-24" width="32" height="15" rx="2"/><rect x="-33" y="-6" width="31" height="15" rx="2"/><rect x="2" y="-6" width="31" height="15" rx="2"/><rect x="-42" y="12" width="26" height="15" rx="2"/><rect x="-13" y="12" width="28" height="15" rx="2"/><rect x="18" y="12" width="24" height="15" rx="2"/></g></g><circle cx="-86.6" cy="177" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#b8301b"><text x="-86.6" y="185.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">6</text><circle cx="-101.4" cy="195.5" r="2.8"/><circle cx="-94" cy="195.5" r="2.8"/><circle cx="-86.6" cy="195.5" r="2.8"/><circle cx="-79.2" cy="195.5" r="2.8"/><circle cx="-71.8" cy="195.5" r="2.8"/></g></g><g><title>Pasture 10</title><path d="M86.6 52.5L171 101.3L171 198.8L86.6 247.5L2.2 198.8L2.2 101.2Z" fill="#8fc45f" stroke="#74a848" stroke-width="3"/><g transform="translate(86.6 110) scale(.92)"><g fill="#2f4c22"><path d="M-14 12h6v15h-6zM10 12h6v15h-6z"/><circle cx="30" cy="-7" r="10"/></g><path d="M-24 14a13 13 0 0 1-4-25 14 14 0 0 1 20-10 15 15 0 0 1 22 2 13 13 0 0 1 12 14 12 12 0 0 1-8 19z" fill="#fdfcf4"/><circle cx="33" cy="-9" r="2" fill="#fdfcf4"/></g><circle cx="86.6" cy="177" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="86.6" y="185.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">10</text><circle cx="79.2" cy="195.5" r="2.8"/><circle cx="86.6" cy="195.5" r="2.8"/><circle cx="94" cy="195.5" r="2.8"/></g></g><g><title>Hills 9</title><path d="M259.8 52.5L344.2 101.3L344.2 198.8L259.8 247.5L175.4 198.8L175.4 101.2Z" fill="#cc6b40" stroke="#ad5430" stroke-width="3"/><g transform="translate(259.8 110) scale(.92)"><g fill="#fbe3d3"><rect x="-15" y="-24" width="32" height="15" rx="2"/><rect x="-33" y="-6" width="31" height="15" rx="2"/><rect x="2" y="-6" width="31" height="15" rx="2"/><rect x="-42" y="12" width="26" height="15" rx="2"/><rect x="-13" y="12" width="28" height="15" rx="2"/><rect x="18" y="12" width="24" height="15" rx="2"/></g></g><circle cx="259.8" cy="177" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="259.8" y="185.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">9</text><circle cx="248.7" cy="195.5" r="2.8"/><circle cx="256.1" cy="195.5" r="2.8"/><circle cx="263.5" cy="195.5" r="2.8"/><circle cx="270.9" cy="195.5" r="2.8"/></g></g><g><title>Mountains 11</title><path d="M-173.2 202.5L-88.8 251.3L-88.8 348.8L-173.2 397.5L-257.6 348.8L-257.6 251.3Z" fill="#83919b" stroke="#697780" stroke-width="3"/><g transform="translate(-173.2 260) scale(.92)"><path d="M-42 26l26-44 15 22 11-16L42 26z" fill="#48555d"/><path d="M-16-18l-10 17 7-4 5 5 5-6 6 4zM10-12l-7 10 6-2 4 4 5-5z" fill="#fff"/></g><circle cx="-173.2" cy="327" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="-173.2" y="335.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">11</text><circle cx="-176.9" cy="345.5" r="2.8"/><circle cx="-169.5" cy="345.5" r="2.8"/></g></g><g><title>Forest 9</title><path d="M0 202.5L84.4 251.3L84.4 348.8L0 397.5L-84.4 348.8L-84.4 251.3Z" fill="#2f6f4e" stroke="#235a3e" stroke-width="3"/><g transform="translate(0 260) scale(.92)"><g fill="#1d4a33"><path d="M-26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/><path d="M26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/></g><path d="M0 28l-20 0 12-18h-8l12-18h-6L0-28l10 20H4l12 18H8l12 18z" fill="#a9d3a0"/><path d="M-3 28h6v7h-6z" fill="#1d4a33"/></g><circle cx="0" cy="327" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#1b2a2e"><text x="0" y="335.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">9</text><circle cx="-11.1" cy="345.5" r="2.8"/><circle cx="-3.7" cy="345.5" r="2.8"/><circle cx="3.7" cy="345.5" r="2.8"/><circle cx="11.1" cy="345.5" r="2.8"/></g></g><g><title>Fields 8</title><path d="M173.2 202.5L257.6 251.3L257.6 348.8L173.2 397.5L88.8 348.8L88.8 251.3Z" fill="#efbf45" stroke="#d3a22c" stroke-width="3"/><g transform="translate(173.2 260) scale(.92)"><g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g></g><circle cx="173.2" cy="327" r="33" fill="#fffaf0" stroke="#00000026" stroke-width="2"/><g fill="#b8301b"><text x="173.2" y="335.9" text-anchor="middle" font-size="38.9" font-weight="700" font-family="Gabarito Variable,sans-serif">8</text><circle cx="158.4" cy="345.5" r="2.8"/><circle cx="165.8" cy="345.5" r="2.8"/><circle cx="173.2" cy="345.5" r="2.8"/><circle cx="180.6" cy="345.5" r="2.8"/><circle cx="188" cy="345.5" r="2.8"/></g></g><g><title>Port, two wood for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M-255.5 -352.5L-263.4 -424.2"/><path d="M-177.5 -397.5L-235.6 -440.2"/></g><circle cx="-249.5" cy="-432.2" r="36" fill="#2f6f4e" stroke="#fffaf0" stroke-width="5"/><g transform="translate(-249.5 -441.2) scale(.5)"><g fill="#1d4a33"><path d="M-26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/><path d="M26 22l-17 0 10-15h-7l10-15h-5l9-16 9 16h-5l10 15h-7l10 15z"/></g><path d="M0 28l-20 0 12-18h-8l12-18h-6L0-28l10 20H4l12 18H8l12 18z" fill="#a9d3a0"/><path d="M-3 28h6v7h-6z" fill="#1d4a33"/></g><rect x="-269.5" y="-424.2" width="40" height="22" rx="7" fill="#fffaf0"/><text x="-249.5" y="-406.2" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">2:1</text></g><g><title>Port, any three alike for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M4.3 -397.5L62.4 -440.2"/><path d="M82.3 -352.5L90.2 -424.2"/></g><circle cx="76.3" cy="-432.2" r="36" fill="#fffaf0" stroke="#fffaf0" stroke-width="5"/><text x="76.3" y="-423.2" text-anchor="middle" font-size="27" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">3:1</text></g><g><title>Port, two wool for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M264.1 -247.5L322.3 -290.2"/><path d="M342.1 -202.5L350 -274.2"/></g><circle cx="336.1" cy="-282.2" r="36" fill="#8fc45f" stroke="#fffaf0" stroke-width="5"/><g transform="translate(336.1 -291.2) scale(.5)"><g fill="#2f4c22"><path d="M-14 12h6v15h-6zM10 12h6v15h-6z"/><circle cx="30" cy="-7" r="10"/></g><path d="M-24 14a13 13 0 0 1-4-25 14 14 0 0 1 20-10 15 15 0 0 1 22 2 13 13 0 0 1 12 14 12 12 0 0 1-8 19z" fill="#fdfcf4"/><circle cx="33" cy="-9" r="2" fill="#fdfcf4"/></g><rect x="316.1" y="-274.2" width="40" height="22" rx="7" fill="#fffaf0"/><text x="336.1" y="-256.2" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">2:1</text></g><g><title>Port, two wheat for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M433 -45L499 -16"/><path d="M433 45L499 16"/></g><circle cx="499" cy="0" r="36" fill="#efbf45" stroke="#fffaf0" stroke-width="5"/><g transform="translate(499 -9) scale(.5)"><g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g></g><rect x="479" y="8" width="40" height="22" rx="7" fill="#fffaf0"/><text x="499" y="26" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">2:1</text></g><g><title>Port, two brick for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M342.1 202.5L350 274.2"/><path d="M264.1 247.5L322.3 290.2"/></g><circle cx="336.1" cy="282.2" r="36" fill="#cc6b40" stroke="#fffaf0" stroke-width="5"/><g transform="translate(336.1 273.2) scale(.5)"><g fill="#fbe3d3"><rect x="-15" y="-24" width="32" height="15" rx="2"/><rect x="-33" y="-6" width="31" height="15" rx="2"/><rect x="2" y="-6" width="31" height="15" rx="2"/><rect x="-42" y="12" width="26" height="15" rx="2"/><rect x="-13" y="12" width="28" height="15" rx="2"/><rect x="18" y="12" width="24" height="15" rx="2"/></g></g><rect x="316.1" y="290.2" width="40" height="22" rx="7" fill="#fffaf0"/><text x="336.1" y="308.2" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">2:1</text></g><g><title>Port, any three alike for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M82.3 352.5L90.2 424.2"/><path d="M4.3 397.5L62.4 440.2"/></g><circle cx="76.3" cy="432.2" r="36" fill="#fffaf0" stroke="#fffaf0" stroke-width="5"/><text x="76.3" y="441.2" text-anchor="middle" font-size="27" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">3:1</text></g><g><title>Port, two ore for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M-177.5 397.5L-235.6 440.2"/><path d="M-255.5 352.5L-263.4 424.2"/></g><circle cx="-249.5" cy="432.2" r="36" fill="#83919b" stroke="#fffaf0" stroke-width="5"/><g transform="translate(-249.5 423.2) scale(.5)"><path d="M-42 26l26-44 15 22 11-16L42 26z" fill="#48555d"/><path d="M-16-18l-10 17 7-4 5 5 5-6 6 4zM10-12l-7 10 6-2 4 4 5-5z" fill="#fff"/></g><rect x="-269.5" y="440.2" width="40" height="22" rx="7" fill="#fffaf0"/><text x="-249.5" y="458.2" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">2:1</text></g><g><title>Port, any three alike for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M-346.4 195L-412.4 166"/><path d="M-346.4 105L-412.4 134"/></g><circle cx="-412.4" cy="150" r="36" fill="#fffaf0" stroke="#fffaf0" stroke-width="5"/><text x="-412.4" y="159" text-anchor="middle" font-size="27" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">3:1</text></g><g><title>Port, any three alike for one</title><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M-346.4 -105L-412.4 -134"/><path d="M-346.4 -195L-412.4 -166"/></g><circle cx="-412.4" cy="-150" r="36" fill="#fffaf0" stroke="#fffaf0" stroke-width="5"/><text x="-412.4" y="-141" text-anchor="middle" font-size="27" font-weight="700" fill="#1b2a2e" font-family="Gabarito Variable,sans-serif">3:1</text></g><g stroke-linecap="round"><path d="M17.3 -90L69.3 -60" stroke="#8e2716" stroke-width="17"/><path d="M18.2 -89.5L68.4 -60.5" stroke="#cf4630" stroke-width="9"/></g><g stroke-linecap="round"><path d="M259.8 -30L259.8 30" stroke="#1a4080" stroke-width="17"/><path d="M259.8 -29L259.8 29" stroke="#2f69c4" stroke-width="9"/></g><g stroke-linecap="round"><path d="M242.5 60L190.5 90" stroke="#1a4080" stroke-width="17"/><path d="M241.6 60.5L191.4 89.5" stroke="#2f69c4" stroke-width="9"/></g><g stroke-linecap="round"><path d="M-173.2 180L-173.2 120" stroke="#9c520c" stroke-width="17"/><path d="M-173.2 179L-173.2 121" stroke="#ef8d2e" stroke-width="9"/></g><g stroke-linecap="round"><path d="M-242.5 -240L-190.5 -210" stroke="#5a5a52" stroke-width="17"/><path d="M-241.6 -239.5L-191.4 -210.5" stroke="#ffffff" stroke-width="9"/></g><g stroke-linecap="round"><path d="M190.5 210L242.5 240" stroke="#8e2716" stroke-width="17"/><path d="M191.4 210.5L241.6 239.5" stroke="#cf4630" stroke-width="9"/></g><g stroke-linecap="round"><path d="M173.2 120L173.2 180" stroke="#8e2716" stroke-width="17"/><path d="M173.2 121L173.2 179" stroke="#cf4630" stroke-width="9"/></g><g stroke-linecap="round"><path d="M155.9 -210L103.9 -240" stroke="#1a4080" stroke-width="17"/><path d="M155 -210.5L104.8 -239.5" stroke="#2f69c4" stroke-width="9"/></g><g transform="translate(0 -300) scale(1.5)"><path d="M-15 24q0-26 7-32a13 13 0 1 1 16 0q7 6 7 32z" fill="#2c3336" stroke="#fff" stroke-width="3.500" stroke-linejoin="round"/></g><g transform="translate(0 -100) scale(1)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#cf4630" stroke="#8e2716" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(259.8 50) scale(1)"><path d="M-27 19V-10L-14-26-1-10V-2H25V19z" fill="#2f69c4" stroke="#1a4080" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(-173.2 200) scale(1)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#ef8d2e" stroke="#9c520c" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(-173.2 -200) scale(1)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#ffffff" stroke="#5a5a52" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(173.2 200) scale(1)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#cf4630" stroke="#8e2716" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(173.2 -200) scale(1)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#2f69c4" stroke="#1a4080" stroke-width="4" stroke-linejoin="round"/></g></svg></div></div>
+<div class="wrap pick"><h2>Pick your game</h2><ul class="games"><li><a class="big-link" href="/base"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#efbf45"/><path d="M-86 50L0 8" stroke="#1a4080" stroke-width="19"/><path d="M-86 50L0 8" stroke="#2f69c4" stroke-width="11"/><g transform="translate(30 -52) scale(.9)"><g stroke="#8a5f10" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-22 28V-4M0 28V-14M22 28V-4"/></g><g fill="#8a5f10"><path d="M-22-26q7 7 0 14q-7-7 0-14zM-24-10q-10-1-9-10q9 1 9 10zM-20-10q10-1 9-10q-9 1-9 10zM-24 4q-10-1-9-10q9 1 9 10zM-20 4q10-1 9-10q-9 1-9 10z"/><path d="M0-36q7 7 0 14q-7-7 0-14zM-2-20q-10-1-9-10q9 1 9 10zM2-20q10-1 9-10q-9 1-9 10zM-2-6q-10-1-9-10q9 1 9 10zM2-6q10-1 9-10q-9 1-9 10z"/><path d="M22-26q7 7 0 14q-7-7 0-14zM20-10q-10-1-9-10q9 1 9 10zM24-10q10-1 9-10q-9 1-9 10zM20 4q-10-1-9-10q9 1 9 10zM24 4q10-1 9-10q-9 1-9 10z"/></g></g><g transform="translate(4 6) scale(2.1)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#2f69c4" stroke="#1a4080" stroke-width="4" stroke-linejoin="round"/></g></svg><span><strong>Base game</strong><span>Setup, trading, building, the robber and how to win. Start here.</span></span></a></li><li><a class="big-link" href="/seafarers"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#4f9db3"/><g transform="translate(0 52)"><g fill="none" stroke="#a9d6e2" stroke-width="5" stroke-linecap="round"><path d="M-34-8q8.500-9 17 0t17 0 17 0 17 0M-22 12q8-9 15 0t15 0 15 0"/></g></g><g transform="translate(0 -14) scale(2.4)"><path d="M-3-28v24h-17z M3-24v20h15z" fill="#cf4630" stroke="#8e2716" stroke-width="3.500" stroke-linejoin="round"/><path d="M-25 1H25Q20 17 8 17H-9Q-21 17-25 1z" fill="#cf4630" stroke="#8e2716" stroke-width="4" stroke-linejoin="round"/></g></svg><span><strong>Seafarers</strong><span>Ships, islands, gold and the pirate, with all eight scenarios.</span></span></a></li><li><a class="big-link" href="/cities-and-knights"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#b9b3a4"/><g transform="translate(-22 -14) scale(1.9)"><path d="M-27 19V-10L-14-26-1-10V-2H25V19z" fill="#2f69c4" stroke="#1a4080" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(32 24) scale(1.7)"><path d="M-18-20H18V2Q18 17 0 25Q-18 17-18 2z" fill="#cf4630" stroke="#8e2716" stroke-width="4" stroke-linejoin="round"/><g fill="#fff"><circle cx="-5.5" cy="-1" r="4.500"/><circle cx="5.5" cy="-1" r="4.500"/></g></g></svg><span><strong>Cities &amp; Knights</strong><span>Knights, city improvements, progress cards and barbarian attacks.</span></span></a></li><li><a class="big-link" href="/traders-and-barbarians"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#8fc45f"/><g transform="translate(0 26) scale(2.1)"><path d="M-24-2Q-22-20 0-20T24-2V9H-24z" fill="#ef8d2e" stroke="#9c520c" stroke-width="4" stroke-linejoin="round"/><g fill="#fff" stroke="#9c520c" stroke-width="4"><circle cx="-13" cy="13" r="7"/><circle cx="13" cy="13" r="7"/></g></g><g transform="translate(0 -44) scale(1.5)"><path d="M-14 20Q-14 0 0 0T14 20z" fill="#6b4a2f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cy="-8" r="10" fill="#6b4a2f" stroke="#fff" stroke-width="3"/><path d="M-10-12q-9-2-8-11M10-12q9-2 8-11" stroke="#6b4a2f" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg><span><strong>Traders &amp; Barbarians</strong><span>Five scenarios and four extras, including rules for two players.</span></span></a></li><li><a class="big-link" href="/explorers-and-pirates"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#3c7f93"/><text y="-14" text-anchor="middle" font-size="72" font-weight="750" fill="#fff" opacity=".9" font-family="Gabarito Variable,sans-serif">?</text><g transform="translate(0 36) scale(2)"><path d="M-14 6V-9L0-23 14-9V6z" fill="#ef8d2e" stroke="#9c520c" stroke-width="4" stroke-linejoin="round"/><path d="M-26 6H26q-3 15-16 15H-10Q-23 21-26 6z" fill="#ef8d2e" stroke="#9c520c" stroke-width="4" stroke-linejoin="round"/></g></svg><span><strong>Explorers &amp; Pirates</strong><span>Sail out, find new land and complete three missions.</span></span></a></li><li><a class="big-link" href="/5-6-players"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#e6d5a6"/><g transform="translate(-26 -26) scale(1.15)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#cf4630" stroke="#8e2716" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(26 -26) scale(1.15)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#2f69c4" stroke="#1a4080" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(-26 14) scale(1.15)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#ffffff" stroke="#5a5a52" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(26 14) scale(1.15)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#ef8d2e" stroke="#9c520c" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(-26 54) scale(1.15)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#3b8f58" stroke="#1d5232" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(26 54) scale(1.15)"><path d="M-17 17V-5L0-21 17-5V17z" fill="#8a5a34" stroke="#55341a" stroke-width="4" stroke-linejoin="round"/></g></svg><span><strong>5–6 players</strong><span>The bigger board and how turns change with more people.</span></span></a></li><li><a class="big-link" href="/randomizer"><svg class="board" viewBox="-90 -103 180 206" aria-hidden="true"><path d="M0 -100L86.6 -50L86.6 50L0 100L-86.6 50L-86.6 -50Z" fill="#176063"/><g transform="translate(0 0)"><g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M-46-26h14c26 0 22 52 48 52h28M-46 26h14c10 0 15-7 19-15M2-10c4-9 9-16 20-16h22M32-40l14 14-14 14M32 12l14 14-14 14"/></g></g></svg><span><strong>Board randomizer</strong><span>A fresh, fair board for your next game, ready to share.</span></span></a></li></ul></div>
+</main>
+<footer class="foot"><div class="wrap">
+<p>An unofficial guide made by a fan. Not affiliated with or endorsed by CATAN GmbH or CATAN Studio. CATAN is their trademark.</p>
+<p><a href="https://www.catan.com/understand-catan/game-rules">Official rulebooks</a><a href="https://github.com/KrishnaSathvik/catan-rules-guide/issues">Report a mistake</a></p>
+</div></footer>
+<dialog class="search" aria-label="Search the rules"><form method="dialog"><label class="field"><svg class="ui " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span class="sr">Search the rules</span><input type="search" placeholder="Search the rules" autocomplete="off" enterkeyhint="search"></label><button class="plain" value="close" aria-label="Close search"><svg class="ui " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><ul class="hits" aria-live="polite"></ul></dialog>
 
-  <div class="section-label"><i class="ph ph-dice-five"></i> Tools</div>
-  <div class="guides-grid">
-    <a href="/randomizer" class="guide-card">
-      <div class="guide-card-hero" style="background:linear-gradient(135deg,#1a4a57,#2a6b7c,#3a8b9c);height:120px;">
-        <svg viewBox="0 0 200 80" width="200" height="80">
-          <g transform="translate(30,10)"><polygon points="20,0 40,12 40,35 20,46 0,35 0,12" fill="#5a8c3c" stroke="#4a7a2e" stroke-width="1.2"/></g>
-          <g transform="translate(70,10)"><polygon points="20,0 40,12 40,35 20,46 0,35 0,12" fill="#c45a3c" stroke="#a84830" stroke-width="1.2"/></g>
-          <g transform="translate(110,10)"><polygon points="20,0 40,12 40,35 20,46 0,35 0,12" fill="#f0c040" stroke="#d0a020" stroke-width="1.2"/></g>
-          <g transform="translate(50,38)"><polygon points="20,0 40,12 40,35 20,46 0,35 0,12" fill="#7a7a8a" stroke="#606070" stroke-width="1.2"/></g>
-          <g transform="translate(90,38)"><polygon points="20,0 40,12 40,35 20,46 0,35 0,12" fill="#8bc34a" stroke="#6fa030" stroke-width="1.2"/></g>
-          <text x="165" y="45" text-anchor="middle" fill="white" font-size="28" opacity="0.8">🎲</text>
-        </svg>
-      </div>
-      <div class="guide-card-body">
-        <h2><i class="ph ph-dice-five"></i> Catan Board Randomizer</h2>
-        <p>Shuffle terrain, number tokens, and ports for the 3–4 player base game or 5–6 player extension.</p>
-        <div class="guide-card-tags">
-          <span class="tag tag-purple">Interactive Tool</span>
-          <span class="tag tag-blue">4 & 6 Player</span>
-        </div>
-      </div>
-      <div class="guide-card-cta">Open the Randomizer <i class="ph ph-arrow-right"></i></div>
-    </a>
-  </div>
-
-</div>
-<footer class="footer">
-  <img src="/favicon-32x32.png" alt="" width="24" height="24" style="vertical-align:middle;margin-right:6px;border-radius:4px;">
-  Catan Rules Guide — Made with <i class="ph ph-heart" style="color:#e57373;"></i> for board game nights
-  <br><span style="font-size:0.72rem;opacity:0.6;">Last updated: April 2026</span>
-</footer>
+<script src="/assets/site.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

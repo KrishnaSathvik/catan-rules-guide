@@ -1,11 +1,11 @@
 {
   "name": "catan-rules-guide",
-  "version": "1.0.0",
-  "description": "An interactive, beautifully illustrated guide to Catan board game rules — simple enough for anyone to learn in minutes.",
+  "version": "2.0.0",
+  "description": "Clear rules for Catan and its expansions, with a board randomizer.",
   "private": true,
   "scripts": {
-    "dev": "npx serve public",
-    "build": "echo 'Static site — no build step needed'",
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx serve public",
     "start": "npx serve public"
   },
   "keywords": [
@@ -16,5 +16,6 @@
     "guide"
   ],
   "author": "Chris (codebykrishna)",
-  "license": "MIT"
+  "license": "MIT",
+  "type": "module"
 }
