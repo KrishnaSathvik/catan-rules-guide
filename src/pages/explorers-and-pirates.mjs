@@ -12,7 +12,7 @@ export default gamePage({
   hero: hero.ep,
   sections: [
     ['What changes', () => `<p>You share a small starting island, and most of the map is face down. The <a href="/base">base game</a> rules apply, except:</p>
-${list('There are no cities, development cards, Longest Route, Largest Army or robber.', '<strong>Harbor settlements</strong> take the place of cities, and that’s where ships are built.', 'Ships <strong>move</strong> every turn and carry people and goods.', 'If a roll gives you nothing, you take 1 gold from the supply.')}`],
+${list('There are no cities, development cards, Longest Route, Largest Army or robber.', '<strong>Harbor settlements</strong> take the place of cities, and that’s where ships are built.', 'Ships <strong>move</strong> every turn and carry people and goods.', 'If a roll gives you nothing, you take 1 gold from the supply. Not on a 7.')}`],
     ['Which game to play', () => `<p>The box teaches the rules in four short games. Each one adds to the last.</p>
 ${table(['Game', 'What it adds', 'To win'], [['1. Land Ho!', 'Ships, settlers and exploring', '8 points'], ['2. Pirate Lairs', 'Crews, pirates and gold fields', '12 points'], ['3. Fish for Catan', 'Catching and delivering fish', '15 points'], ['4. Spices for Catan', 'Trading for spices', '15 points'], ['Full game', 'All three missions together', '17 points']])}`],
     ['Setup', () => `${steps('Build the map from the rulebook. The unexplored tiles stay face down.', 'In turn order, place a harbor settlement on a marked spot. Then, in reverse order, place a settlement on the starting island.', 'In turn order, add a road next to your settlement, and a ship carrying a settler next to your harbor settlement.', 'Take 2 gold, and 1 resource for each tile touching your settlement.')}`],
@@ -44,7 +44,7 @@ ${list('<strong>Land that makes a resource:</strong> add a number disc and take 
 <h3>Pirate lairs</h3>
 ${steps('A gold field starts with a pirate lair on it. Land crews next to it.', 'The third crew captures it. Once that player has finished moving, everyone with a crew there takes 2 gold and moves up one space.', 'Each of those players rolls a die and adds their number of crews. The highest is the hero, and more crews breaks a tie. The hero moves up one more space and takes one crew back.', 'Turn the lair token over for its number. From now on, that gold field pays 2 gold per building.')}
 <h3>Fish for Catan</h3>
-${steps('Once in each movement phase, roll a die. If a shoal with that number has been found and is empty, put a fish haul on it.', 'Sail a ship with an empty hold there and load the fish.', 'Deliver it to the Council of Catan’s island and move up one space.')}
+${steps('Once in each movement phase, roll a die. If a shoal with that number has been found, and has no fish or pirate ship on it, put a fish haul there.', 'Sail a ship with an empty hold there and load the fish.', 'Deliver it to the Council of Catan’s island and move up one space.')}
 <h3>Spices for Catan</h3>
 ${steps('When a spice farm is found, it gets one spice sack for each player.', 'Leave one of your crews there and load a sack. The crew stays for good, and you can do this once at each farm.', 'Deliver the sack to the Council of Catan and move up one space.')}
 <p>Each farm where you have a crew also helps you:</p>
@@ -58,5 +58,5 @@ ${defs([['Swift Voyage', 'All your ships can move 1 edge further.'], ['Pirate Bo
       ['Can I build on the edge of an unexplored tile?', 'No. Explore the tile first.'],
     ])],
   ],
-  next: ['Keep going', ['/seafarers', 'Seafarers rules'], ['/base', 'Base game rules']],
+  next: ['Keep going', ['/seafarers', 'Seafarers rules'], ['/base', 'Base game rules'], ['/cheat-sheet', 'Cheat sheet']],
 });

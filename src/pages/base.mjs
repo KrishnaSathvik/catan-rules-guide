@@ -81,5 +81,5 @@ ${older('this tile is called Longest Road. The rule is the same.')}
     ['Which edition do you have?', () => `<p>This page follows the 2025 edition. The game is the same in older boxes, with a few different words.</p>
 ${table(['2025 edition', 'Older editions'], [['Wood, wheat', 'Lumber, grain'], ['Port', 'Harbor'], ['Supply', 'Bank'], ['Number disc', 'Number token'], ['Longest Route', 'Longest Road'], ['Invention', 'Year of Plenty']])}`, 'editions'],
   ],
-  next: ['Ready for more?', ['/randomizer', 'Make a board'], ['/seafarers', 'Seafarers rules'], ['/5-6-players', 'Rules for 5–6 players']],
+  next: ['Ready for more?', ['/cheat-sheet', 'Cheat sheet'], ['/randomizer', 'Make a board'], ['/seafarers', 'Seafarers rules'], ['/5-6-players', 'Rules for 5–6 players']],
 });

@@ -17,6 +17,6 @@ export default {
   schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Catan Rules Guide', url: SITE + '/' }],
   body: () => `<main id="main">
 <div class="sea"><div class="wrap"><div><h1>Catan rules, made clear</h1><p>Learn a game in a few minutes, or settle a question while you play.</p><button class="field" type="button" data-search>${ui('search')}<span>Search the rules</span></button></div>${homeBoard()}</div></div>
-<div class="wrap pick"><h2>Pick your game</h2><ul class="games">${G.map(([h, b, t, d]) => `<li><a class="big-link" href="${h}">${badge[b]()}<span><strong>${t}</strong><span>${d}</span></span></a></li>`).join('')}<li><a class="big-link" href="/randomizer">${badge.random()}<span><strong>Board randomizer</strong><span>A fresh, fair board for your next game, ready to share.</span></span></a></li></ul></div>
+<div class="wrap pick"><h2>Pick your game</h2><ul class="games">${G.map(([h, b, t, d]) => `<li><a class="big-link" href="${h}">${badge[b]()}<span><strong>${t}</strong><span>${d}</span></span></a></li>`).join('')}<li><a class="big-link" href="/randomizer">${badge.random()}<span><strong>Board randomizer</strong><span>A fresh, fair board for your next game, ready to share.</span></span></a></li><li><a class="big-link" href="/cheat-sheet">${badge.sheet()}<span><strong>Cheat sheet</strong><span>Costs, turn steps, points and dice odds on one page to print.</span></span></a></li></ul></div>
 </main>`,
 };

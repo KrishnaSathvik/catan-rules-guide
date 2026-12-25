@@ -3,10 +3,10 @@
 import fs from 'node:fs';
 import { logo } from '../src/lib/icons.mjs';
 import { tileDefs } from '../src/static/board.js';
-import { homeBoard, hero, islandBoard } from '../src/lib/figures.mjs';
+import { homeBoard, hero, islandBoard, sheetArt } from '../src/lib/figures.mjs';
 export const mark = (bg, r) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${bg ? `<rect width="64" height="64" rx="${r}" fill="${bg}"/>` : ''}${logo().replace('class="logo" viewBox="-29 -28 58 56" aria-hidden="true"', bg ? 'x="9" y="9" width="46" height="46" viewBox="-29 -28 58 56"' : 'viewBox="-29 -28 58 56" width="64" height="64"')}</svg>`;
 fs.writeFileSync('public/favicon.svg', mark('#16343a', 14));
-const CARDS = { home: ['Catan rules, made clear', homeBoard], base: ['Catan base game rules', () => islandBoard('first')], seafarers: ['Seafarers rules', hero.seafarers], 'cities-and-knights': ['Cities & Knights rules', hero.ck], 'traders-and-barbarians': ['Traders & Barbarians rules', hero.tb], 'explorers-and-pirates': ['Explorers & Pirates rules', hero.ep], '5-6-players': ['Rules for 5–6 players', hero.six], randomizer: ['Catan board randomizer', () => islandBoard('harbor')] };
+const CARDS = { home: ['Catan rules, made clear', homeBoard], base: ['Catan base game rules', () => islandBoard('first')], seafarers: ['Seafarers rules', hero.seafarers], 'cities-and-knights': ['Cities & Knights rules', hero.ck], 'traders-and-barbarians': ['Traders & Barbarians rules', hero.tb], 'explorers-and-pirates': ['Explorers & Pirates rules', hero.ep], '5-6-players': ['Rules for 5–6 players', hero.six], randomizer: ['Catan board randomizer', () => islandBoard('harbor')], 'cheat-sheet': ['Catan cheat sheet', sheetArt] };
 const font = fs.readFileSync('src/static/gabarito.woff2').toString('base64');
 const { default: puppeteer } = await import(process.env.PUPPETEER || 'puppeteer-core');
 const b = await puppeteer.launch({ executablePath: process.env.CHROME, args: (process.env.CHROME_ARGS || '--no-sandbox').split(' '), headless: 'shell' });

@@ -33,8 +33,19 @@
     if (e.key === '/' && !/input|textarea|select/i.test(e.target.tagName)) { e.preventDefault(); openSearch(); }
   });
 
+  // Section links from the old site still land in the right place
+  const OLD = {
+    '/base': { overview: 'how-it-works', turn: 'your-turn', building: 'building-costs', devcards: 'development-cards', dice: 'dice-odds', edgecases: 'common-questions', almanac: 'common-questions' },
+    '/seafarers': { overview: 'what-changes', 'whats-new': 'what-changes', building: 'ships', pirate: 'the-pirate', gold: 'gold-fields', tips: 'common-questions' },
+  };
   // Links to a question open its answer
-  const openTarget = () => { let el; try { el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; } if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+  const openTarget = () => {
+    let id, el; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (!id) return;
+    el = document.getElementById(id);
+    if (!el) { const to = (OLD[location.pathname.replace(/\.html$/, '')] || {})[id]; if (to && (el = document.getElementById(to))) { history.replaceState(null, '', '#' + to); el.scrollIntoView({ behavior: 'instant' }); } }
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  };
   addEventListener('hashchange', openTarget); openTarget();
 
   // Search
@@ -79,6 +90,9 @@
     }).join('') || '<li class="none">Nothing found. Try one word, like “robber” or “port”.</li>';
   });
   hits.addEventListener('click', (e) => { if (e.target.closest('a')) box.close(); });
+
+  const print = $('[data-print]');
+  if (print) print.onclick = () => window.print();
 
   // Dice
   const roll = $('.roll button');

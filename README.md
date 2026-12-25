@@ -15,6 +15,7 @@ Clear Catan rules for the base game and its expansions, plus a board randomizer.
 | `/explorers-and-pirates` | Explorers & Pirates |
 | `/5-6-players` | The bigger board and paired turns |
 | `/randomizer` | Random boards for 3–4 players, 5–6 players and Seafarers |
+| `/cheat-sheet` | Costs, turn steps, points and dice odds, on one page to print |
 
 Rules follow the 2025 editions, with notes where older boxes differ.
 

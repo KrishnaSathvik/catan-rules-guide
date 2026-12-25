@@ -36,7 +36,7 @@ svg{display:block}
 .links a[aria-current]{color:var(--act);box-shadow:inset 0 -2px 0 var(--act);border-radius:0}
 .burger{display:none}.burger .ui+.ui{display:none}
 .burger[aria-expanded=true] .ui{display:none}.burger[aria-expanded=true] .ui+.ui{display:block}
-@media (max-width:1150px){
+@media (max-width:1219px){
  .top{position:relative;z-index:20}
  .burger{display:grid}
  .links{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);flex-direction:column;padding:6px 20px 18px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0002;font-size:1.15rem}
@@ -166,7 +166,7 @@ td .ic{vertical-align:-9px;margin-right:4px}
 .sea p{font-size:1.24rem;line-height:1.45;color:#cfe0e1;margin:20px 0 28px;max-width:25em}
 .sea .field{width:100%;max-width:460px;background:#fff;border-color:#fff;color:#4a6166;cursor:text;font:400 1.12rem "Figtree Variable",sans-serif;text-align:left}
 .sea .board{width:100%;height:auto;max-height:560px;margin:-10px 0}
-@media (min-width:1151px){.home .links a{color:#fff}.home .links a:hover{background:#ffffff1f}}
+@media (min-width:1220px){.home .links a{color:#fff}.home .links a:hover{background:#ffffff1f}}
 @media (max-width:900px){.sea .wrap{grid-template-columns:1fr;padding-top:18px;padding-bottom:34px;gap:22px}.sea .board{max-height:360px}.sea p{margin:14px 0 22px}}
 .games{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
 .big-link{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}
@@ -177,6 +177,20 @@ td .ic{vertical-align:-9px;margin-right:4px}
 .pick{padding-top:52px}
 .games li:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:760px){.games{grid-template-columns:1fr}.big-link{grid-template-columns:76px 1fr;padding:16px 0}.big-link .board{width:76px}.pick{padding-top:38px}}
+
+/* Cheat sheet */
+.sheet{padding-top:34px}
+.sheet .head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sheet .head p{color:var(--soft);font-size:1.15rem;margin:10px 0 0}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.blocks h2{font-size:1.45rem}.blocks h3{margin:0;font-size:1.3rem}.blocks h3 a{color:var(--ink)}
+.blocks .wide{grid-column:1/-1}.blocks .build{margin:.6rem 0 1rem!important}.blocks .scroll{margin:.6rem 0 1rem}
+.blocks .steps{margin:.2rem 0 1rem}.blocks section>p:last-child{margin:0;color:var(--soft)}
+.sheet .goal{color:var(--act);font-weight:650;margin:2px 0 0}
+.sheet .more{margin:56px 0 24px;padding-top:40px;border-top:1px solid var(--line)}
+.credit{display:none}
+@media (max-width:760px){.sheet{padding-top:20px}.sheet .head{margin-bottom:26px}.blocks{grid-template-columns:1fr;gap:36px}.sheet .more{margin-top:40px;padding-top:32px}}
+@media (max-width:560px){.sheet .build li{flex-wrap:nowrap;gap:12px}.sheet .build .what{flex-basis:0}.sheet .pay{width:auto;max-width:136px;padding:0;display:block;text-align:right}.sheet .pay small{margin-top:3px}.sheet .ic.big{width:42px;height:42px}}
 
 /* Randomizer */
 .maker{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:22px 56px;padding-top:34px;align-items:start}
@@ -205,4 +219,25 @@ td .ic{vertical-align:-9px;margin-right:4px}
 .foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);font-size:.98rem;margin-top:30px}
 .foot .wrap{display:flex;gap:20px 60px;justify-content:space-between;flex-wrap:wrap}
 .foot p{margin:0;max-width:36em}.foot a{color:var(--ink);margin-right:24px;display:inline-block;padding:4px 0}.foot p:last-child a:last-child{margin:0}
-@media print{.top,.contents,.foot,.next,.search,.go,.opts{display:none!important}.game{display:block}.qa details p{display:block}}
+@media print{
+ @page{margin:10mm}
+ :root{--bg:#fff;--raise:#fff;--ink:#132a2f;--soft:#40565b;--line:#c3cdca;--tile:#e3ebe8;--act:#176063;--act-ink:#fff;--mark:#fbe7b0;--mark-ink:#4b3503;color-scheme:light}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.contents,.foot,.next,.search,.go,.opts,.roll,.btn{display:none!important}
+ .game{display:block;padding-top:0}.qa details::details-content{content-visibility:visible;display:block}
+ .rules li,.build li,tr,figure{break-inside:avoid}h2,h3{break-after:avoid}
+ .sheet{padding:0;max-width:none;font-size:9.6pt;line-height:1.32}
+ .sheet h1{font-size:18pt}.sheet .head{margin-bottom:4pt}.sheet .head p{display:none}
+ .sheet .blocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7pt 24pt}
+ .sheet h2{font-size:13pt;margin-bottom:3pt}.sheet h3{font-size:12pt}.sheet h3 a{text-decoration:none}
+ .sheet .more{margin:8pt 0 4pt;padding-top:7pt}
+ .sheet .goal{font-size:9.6pt;margin:0}.sheet p,.sheet ol{margin-block:0!important}
+ .sheet .steps li{padding-left:24pt;margin:0 0 4pt!important;min-height:17pt}.sheet .steps li::before{width:16pt;height:18pt;font-size:9.6pt;top:-1.5pt}
+ .sheet .build{margin:2pt 0 4pt!important}.sheet .build li{flex-wrap:nowrap;gap:7pt;padding:2pt 0}.sheet .build .what{flex-basis:0}
+ .sheet .what strong{font-size:10.4pt}.sheet .what span{font-size:9pt;line-height:1.2}
+ .sheet .pay{width:auto;max-width:none;padding:0;display:block;text-align:right}.sheet .pay small{font-size:7.8pt;line-height:1;margin:1.5pt 0 0}
+ .sheet .ic.big{width:23pt;height:23pt}.sheet .cost .ic{width:14.5pt;height:14.5pt}
+ .sheet .scroll{margin:0 0 4pt;overflow:visible}.sheet table{font-size:9.6pt}.sheet th,.sheet td{padding:2.2pt 0}.sheet thead{display:none}
+ .sheet .odds{margin:2pt 0 3pt;gap:5pt}.sheet .odds li{font-size:10.4pt;line-height:1.15}.sheet .odds i{zoom:.42;margin-bottom:3px}.sheet .odds small{font-size:8.4pt}
+ .sheet .credit{display:block;margin-top:5pt!important;color:var(--soft);font-size:8.4pt}
+}

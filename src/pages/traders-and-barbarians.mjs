@@ -103,5 +103,5 @@ ${table(['You do this', 'You earn'], [['Build a settlement by the desert', '2 to
       ['Can 5 or 6 people play?', 'Yes, with the Traders &amp; Barbarians 5–6 player expansion and the base game one. See <a href="/5-6-players">rules for 5–6 players</a>.'],
     ])],
   ],
-  next: ['Keep going', ['/explorers-and-pirates', 'Explorers &amp; Pirates rules'], ['/base', 'Base game rules']],
+  next: ['Keep going', ['/explorers-and-pirates', 'Explorers &amp; Pirates rules'], ['/base', 'Base game rules'], ['/cheat-sheet', 'Cheat sheet']],
 });

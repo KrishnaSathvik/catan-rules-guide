@@ -184,4 +184,9 @@ badge.tb = () => one('<use href="#s-pasture"/>' + P('barbarian', 0, -42, 1.15) +
 badge.ep = () => one(`<text y="-14" text-anchor="middle" font-size="72" font-weight="750" fill="#fff" opacity=".9" font-family="${FONT}">?</text>` + P('harbor', 0, 36, 1.45, 'orange'), '#3f8fb0');
 badge.six = () => one(['red', 'blue', 'white', 'orange'].map((c, i) => P('settlement', i % 2 ? 31 : -31, i < 2 ? -46 : 6, 0.92, c)).join('') + `<g transform="translate(-31 58) scale(.92)">${PIECE.settlement(['#3b8f58', '#1d5232'])}</g><g transform="translate(31 58) scale(.92)">${PIECE.settlement(['#8a5a34', '#55341a'])}</g>`, TERRAIN.desert.fill);
 badge.random = () => one(`<g transform="translate(0 0)"><g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M-46-26h14c26 0 22 52 48 52h28M-46 26h14c10 0 15-7 19-15M2-10c4-9 9-16 20-16h22M32-40l14 14-14 14M32 12l14 14-14 14"/></g></g>`, '#176063');
+const dot = (t, x, y) => `<path transform="translate(${x} ${y})" d="${hexPath(0, 0, 13)}" fill="${TERRAIN[t].fill}"/>`;
+const paper = (rows) => `<g transform="rotate(-6)"><rect x="-44" y="-58" width="88" height="116" rx="9" fill="#fffaf0"/>${rows.map((r, i) => `<path d="M-32 ${-38 + i * 25.5}h${r.length > 2 ? 6 : 24}" stroke="#b8c4c1" stroke-width="8" stroke-linecap="round"/>${r.map((t, j) => dot(t, 28 - (r.length - 1 - j) * 22, -38 + i * 25.5)).join('')}`).join('')}</g>`;
+const ROWS = [['hills', 'forest'], ['hills', 'forest', 'pasture'], ['fields', 'mountains', 'mountains'], ['pasture', 'fields', 'mountains']];
+badge.sheet = () => one(paper(ROWS), '#a8593f');
+export const sheetArt = () => `<svg class="board" viewBox="-90 -92 180 184">${paper(ROWS)}</svg>`;
 badge.lost = () => one(T('fog', 0, 0, 1.1), TERRAIN.fog.fill);

@@ -22,7 +22,7 @@ ${older('there are no paired turns. After each turn, everyone else gets a specia
 ${table(['Game', 'What to know', 'To win'], [
       ['<a href="/seafarers">Seafarers</a>', 'The same scenarios on larger maps. The Four Islands becomes The Six Islands. Both players can move a ship.', 'By scenario'],
       ['<a href="/cities-and-knights">Cities &amp; Knights</a>', 'Adds knights, cards and boards for two more players.', '13 points'],
-      ['<a href="/traders-and-barbarians">Traders &amp; Barbarians</a>', 'Fishing gets a second lake. The main scenario gets five delivery places instead of three.', 'By scenario'],
+      ['<a href="/traders-and-barbarians">Traders &amp; Barbarians</a>', 'Fishing gets a second lake. The main scenario gets five delivery places instead of three, and there you don’t roll again on a 2 or 12.', 'By scenario'],
       ['<a href="/explorers-and-pirates">Explorers &amp; Pirates</a>', 'Player 2 also moves their ships.', '17 points']])}
 <p>All of them use paired turns, and player 2 can never trade with other players.</p>`],
     ['Common questions', () => qa([

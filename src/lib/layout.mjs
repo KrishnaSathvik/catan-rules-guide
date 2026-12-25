@@ -6,7 +6,7 @@ export const SITE = 'https://catanrulesguide.com';
 export const NAV = [
   ['/base', 'Base game'], ['/seafarers', 'Seafarers'], ['/cities-and-knights', 'Cities &amp; Knights'],
   ['/traders-and-barbarians', 'Traders &amp; Barbarians'], ['/explorers-and-pirates', 'Explorers &amp; Pirates'],
-  ['/5-6-players', '5–6 players'], ['/randomizer', 'Randomizer'],
+  ['/5-6-players', '5–6 players'], ['/randomizer', 'Randomizer'], ['/cheat-sheet', 'Cheat sheet'],
 ];
 const strip = (h) => h.replace(/<svg.*?<\/svg>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,:;!?)])/g, '$1').trim();
 export { strip };
@@ -84,7 +84,11 @@ export function gamePage(g) {
 ${g.next ? `<aside class="next"><h2>${g.next[0]}</h2><p>${g.next.slice(1).map(([h, t]) => `<a href="${h}">${t}${ui('right')}</a>`).join('')}</p></aside>` : ''}</div>
 </main>`;
   };
+  return { ...g, body, secs, schema: articleSchema(g) };
+}
+
+export function articleSchema(g) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Catan Rules Guide', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: strip(g.h1), item: SITE + g.path }] };
   const article = { '@context': 'https://schema.org', '@type': 'Article', headline: strip(g.title), description: strip(g.desc), url: SITE + g.path, image: `${SITE}/og/${g.og}.png`, inLanguage: 'en', dateModified: g.modified, publisher: { '@type': 'Organization', name: 'Catan Rules Guide', url: SITE, logo: `${SITE}/android-chrome-512x512.png` }, about: { '@type': 'Game', name: g.gameName } };
-  return { ...g, body, secs, schema: [article, crumbs] };
+  return [article, crumbs];
 }

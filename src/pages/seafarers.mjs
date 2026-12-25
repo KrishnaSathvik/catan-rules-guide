@@ -54,5 +54,5 @@ ${scen(0, 'New World', '12 points', 'Shuffle all the land and sea tiles and lay 
       ['Can 5 or 6 people play?', 'Yes, with the Seafarers 5–6 player expansion and the base game one. See <a href="/5-6-players">rules for 5–6 players</a>.'],
     ])],
   ],
-  next: ['Keep going', ['/randomizer?map=islands', 'Make an island map'], ['/cities-and-knights', 'Cities &amp; Knights rules']],
+  next: ['Keep going', ['/randomizer?map=islands', 'Make an island map'], ['/cities-and-knights', 'Cities &amp; Knights rules'], ['/cheat-sheet', 'Cheat sheet']],
 });

@@ -5,7 +5,7 @@ import { figs, hero } from '../lib/figures.mjs';
 const cards = (rows) => table(['Card', 'What it does', 'Cards'], rows, 'num');
 export default gamePage({
   path: '/cities-and-knights', file: 'cities-and-knights', og: 'cities-and-knights', modified: '2026-12-25', gameName: 'Catan: Cities & Knights',
-  title: 'Catan Cities &amp; Knights Rules: Knights, Barbarians, Progress Cards',
+  title: 'Catan Cities &amp; Knights Rules: Barbarians &amp; Progress Cards',
   desc: 'Catan Cities &amp; Knights rules made simple. Costs, commodities, city improvements, knights, barbarian attacks and what every progress card does.',
   h1: 'Catan Cities &amp; Knights rules',
   lede: 'Improve your cities and raise knights before the barbarians land.',
@@ -14,7 +14,7 @@ export default gamePage({
   sections: [
     ['What changes', () => `<p>The <a href="/base">base game</a> rules still apply, with these changes:</p>
 ${list('Cities also make <strong>commodities</strong>: paper, cloth and coins.', 'Commodities buy <strong>city improvements</strong>, which bring you progress cards.', '<strong>Knights</strong> are pieces on the board, and they defend the island from <strong>barbarians</strong>.', 'You play to 13 points. There are no development cards and no Largest Army.')}`],
-    ['Setup', () => `${steps('Build the board as usual, using the frame piece with the barbarian track. Put the barbarian ship at its start and the robber beside it.', 'Put the development cards and Largest Army back in the box. Shuffle the three progress card decks separately.', 'Place your starting pieces in the usual order, but your second building is a <strong>city</strong>.', 'Take 1 resource for each tile touching your city.')}`],
+    ['Setup', () => `${steps('Build the board as usual, using the frame piece with the barbarian track. Put the barbarian ship at the start of the track and the robber next to its last space.', 'Put the development cards and Largest Army back in the box. Shuffle the three progress card decks separately.', 'Place your starting pieces in the usual order, but your second building is a <strong>city</strong>.', 'Take 1 resource for each tile touching your city.')}`],
     ['Your turn', () => `${steps('Roll all three dice.', 'Check the event die first. A ship moves the barbarians one space closer. A colored gate may give players <a href="#progress-cards">progress cards</a>.', 'Add the red and yellow dice. Everyone collects as usual.', 'Trade, build, use knights and play progress cards, in any order.')}
 ${key('Until the barbarians attack for the first time, the robber stays off the island. On a 7 you only check for discards. Nobody steals.')}`],
     ['What cities make', () => `${table(['Tile', 'Settlement', 'City'], [
@@ -30,7 +30,7 @@ ${key('Until the barbarians attack for the first time, the robber stays off the 
     ['City improvements', () => `<p>You need a city to improve. Each level costs that many commodities: 1 for level one, 2 for level two, and so on up to 5.</p>
 ${table(['Track', 'Pay with', 'At level 3 you can'], [
       ['Science', `${icon('paper')}Paper`, 'Take any 1 resource when a roll gives you nothing. This doesn’t work on a 7.'],
-      ['Trade', `${icon('cloth')}Cloth`, 'Swap 2 of the same commodity for any 1 card.'],
+      ['Trade', `${icon('cloth')}Cloth`, 'Swap 2 of the same commodity for any 1 resource or other commodity.'],
       ['Politics', `${icon('coin')}Coins`, 'Promote strong knights to mighty knights.']])}
 <h3>Metropolis</h3>
 <p>The first player to reach level 4 on a track puts that metropolis on one of their cities. It adds 2 points, so the city is worth 4, and barbarians can’t destroy it.</p>
@@ -54,7 +54,7 @@ ${key('A knight can’t act on the turn you activate it. After it acts, it becom
     ['Barbarian attack', () => `<p>When the ship reaches the end of its track, the barbarians attack at once. Compare the two sides.</p>
 ${fig(figs.attack(), 'Count every city on the board, then add up everyone’s active knights. A tie means the island is safe.')}
 <h3>If the knights hold</h3>
-<p>The player who brought the most knight strength takes a token worth 1 point. If players tie for most, each of them takes a progress card of their choice instead.</p>
+<p>The player who brought the most knight strength takes a token worth 1 point. If players tie for most, each of them takes a progress card instead, from whichever deck they like.</p>
 <h3>If the barbarians win</h3>
 <p>The player who brought the least strength loses a city, which turns back into a settlement. If players tie for least, each loses one. Anyone with no city to lose is skipped, so the loss passes to the player with the next least. A metropolis is always safe. A wall under a lost city goes too.</p>
 <h3>Afterwards</h3>
@@ -75,5 +75,5 @@ ${fig(figs.attack(), 'Count every city on the board, then add up everyone’s ac
       ['Do progress cards count towards my hand on a 7?', 'No. Only resources and commodities count.'],
     ])],
   ],
-  next: ['Keep going', ['/traders-and-barbarians', 'Traders &amp; Barbarians rules'], ['/5-6-players', 'Rules for 5–6 players'], ['/randomizer', 'Make a board']],
+  next: ['Keep going', ['/traders-and-barbarians', 'Traders &amp; Barbarians rules'], ['/5-6-players', 'Rules for 5–6 players'], ['/cheat-sheet', 'Cheat sheet']],
 });

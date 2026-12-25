@@ -18,7 +18,7 @@ export function cost(list) {
   const text = items.map(([n, k]) => `${k} ${NAMES[n] || n}`).join(', ');
   return `<span class="cost" role="img" aria-label="${text}">${items.map(([n, k]) => icon(n).repeat(k)).join('')}</span>`;
 }
-export const costs = (rows) => `<ul class="build">${rows.map(([ic, name, c, note]) => `<li>${icon(ic, { cls: 'big' })}<div class="what"><strong>${name}</strong><span>${note}</span></div><div class="pay">${cost(c)}<small>${c.split(',').map((s) => { const [n, k = 1] = s.trim().split(' '); return k + ' ' + (NAMES[n] || n); }).join(', ')}</small></div></li>`).join('')}</ul>`;
+export const costs = (rows) => `<ul class="build">${rows.map(([ic, name, c, note]) => `<li>${icon(ic, { cls: 'big' })}<div class="what"><strong>${name}</strong><span>${note}</span></div><div class="pay">${cost(c)}<small>${c.split(',').map((s) => { const [n, k = 1] = s.trim().split(' '); return k + '&nbsp;' + (NAMES[n] || n); }).join(', ')}</small></div></li>`).join('')}</ul>`;
 
 export const steps = (...items) => `<ol class="steps">${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 export const list = (...items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;

@@ -5,7 +5,7 @@ import { page, strip, SITE } from './src/lib/layout.mjs';
 
 const out = 'public';
 const names = fs.readdirSync('src/pages').filter((f) => f.endsWith('.mjs'));
-const order = ['home', 'base', 'seafarers', 'cities-and-knights', 'traders-and-barbarians', 'explorers-and-pirates', '5-6-players', 'randomizer', '404'];
+const order = ['home', 'base', 'seafarers', 'cities-and-knights', 'traders-and-barbarians', 'explorers-and-pirates', '5-6-players', 'randomizer', 'cheat-sheet', '404'];
 const pages = [];
 for (const n of order) if (names.includes(n + '.mjs')) pages.push((await import('./src/pages/' + n + '.mjs')).default);
 
@@ -16,6 +16,7 @@ const search = [];
 const plain = (h) => strip(h.replace(/<figure.*?<\/figure>/gs, ' ').replace(/<\/(p|li|td|th|dt|dd|h\d|summary|strong)>/g, ' '));
 for (const p of pages) {
   fs.writeFileSync(path.join(out, p.file + '.html'), page(p));
+  if (p.search) search.push(p.search);
   for (const s of p.secs || []) {
     const html = typeof s.html === 'function' ? s.html() : s.html;
     const name = strip(p.h1).replace(/ rules$/i, '').replace(/^Catan (base game)/i, 'Base game').replace(/^Catan /, '');
